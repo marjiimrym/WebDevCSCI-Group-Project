@@ -19,15 +19,17 @@ export default function Header() {
   const { user, logout } = useAuth();
   const [authOpen, setAuthOpen] = useState(false);
   const loginButtonRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const wasAuthOpen = useRef(false);
 
-  // When the modal closes, put focus back on the Log in button.
+  // When the modal closes, put focus back on Log in, or on Menu if the menu has closed.
   useEffect(() => {
     if (authOpen) {
       wasAuthOpen.current = true;
     } else if (wasAuthOpen.current) {
       wasAuthOpen.current = false;
-      loginButtonRef.current?.focus();
+      const login = loginButtonRef.current;
+      (login?.checkVisibility() ? login : menuButtonRef.current)?.focus();
     }
   }, [authOpen]);
   const { pathname } = useLocation();
@@ -49,6 +51,7 @@ export default function Header() {
         >
           <button
             className="nav-toggle"
+            ref={menuButtonRef}
             type="button"
             aria-expanded={open}
             aria-controls="site-nav-list"
@@ -78,7 +81,7 @@ export default function Header() {
                   </button>
                 </>
               ) : (
-                  <button type="button" ref={loginButtonRef} className="btn btn--primary btn--sm" onClick={() => setAuthOpen(true)}>
+                <button type="button" ref={loginButtonRef} className="btn btn--primary btn--sm" onClick={() => setAuthOpen(true)}>
                   Log in
                 </button>
               )}
