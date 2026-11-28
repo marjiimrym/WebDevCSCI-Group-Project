@@ -1,5 +1,5 @@
  // AI-assisted - see AI-USAGE.md #4
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import AuthModal from './AuthModal.jsx';
@@ -18,6 +18,18 @@ const links = [
 export default function Header() {
   const { user, logout } = useAuth();
   const [authOpen, setAuthOpen] = useState(false);
+  const loginButtonRef = useRef(null);
+  const wasAuthOpen = useRef(false);
+
+  // When the modal closes, put focus back on the Log in button.
+  useEffect(() => {
+    if (authOpen) {
+      wasAuthOpen.current = true;
+    } else if (wasAuthOpen.current) {
+      wasAuthOpen.current = false;
+      loginButtonRef.current?.focus();
+    }
+  }, [authOpen]);
   const { pathname } = useLocation();
   // The menu button only shows on phones; on wider screens the list is always visible.
   const [open, setOpen] = useState(false);
@@ -66,7 +78,7 @@ export default function Header() {
                   </button>
                 </>
               ) : (
-                <button type="button" className="btn btn--primary btn--sm" onClick={() => setAuthOpen(true)}>
+                  <button type="button" ref={loginButtonRef} className="btn btn--primary btn--sm" onClick={() => setAuthOpen(true)}>
                   Log in
                 </button>
               )}
