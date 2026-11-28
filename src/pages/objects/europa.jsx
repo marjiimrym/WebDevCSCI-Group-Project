@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/europa.png';
 
 export default function EuropaPage() {
@@ -22,6 +23,7 @@ export default function EuropaPage() {
                             <h1 id="page-title" className="object-title">Europa</h1>
                             <p className="lede object-lede">An icy Jovian moon hiding a global saltwater ocean beneath its shell — a leading candidate for life beyond Earth.</p>
                             <p className="object-index">Object 08 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

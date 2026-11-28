@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/venus.png';
 
 export default function VenusPage() {
@@ -22,6 +23,7 @@ export default function VenusPage() {
                             <h1 id="page-title" className="object-title">Venus</h1>
                             <p className="lede object-lede">Earth's near-twin in size, wrapped in a thick carbon dioxide atmosphere that traps heat until its surface glows at 464°C.</p>
                             <p className="object-index">Object 03 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

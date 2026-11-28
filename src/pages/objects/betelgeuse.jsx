@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/betelgeuse.png';
 
 export default function BetelgeusePage() {
@@ -22,6 +23,7 @@ export default function BetelgeusePage() {
                             <h1 id="page-title" className="object-title">Betelgeuse</h1>
                             <p className="lede object-lede">A red supergiant on the edge of stellar death, so vast it would swallow the orbit of Jupiter if placed at our Sun.</p>
                             <p className="object-index">Object 19 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

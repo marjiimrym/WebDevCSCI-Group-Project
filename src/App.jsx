@@ -31,7 +31,7 @@ function LegacyRedirect({ to }) {
         <Routes location={location}>
           <Route path="/" element={<HomePage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/explore" element={<ExplorePage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
-          <Route path="/objects/:id" element={<ObjectDetailPage />} />
+          <Route path="/objects/:id" element={<ObjectDetailPage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/favourites" element={<FavouritesPage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/asteroids" element={<AsteroidsPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
