@@ -15,8 +15,9 @@ export default function ApodPage() {
           <p className="lede page-hero__lede">Each day NASA features a different image or video of the universe, with a short explanation written by a professional astronomer.</p>
         </div>
       </section>
-      <section className="section" aria-label="Today's feature">
+      <section className="section" aria-labelledby="feature-title">
         <div className="container">
+          <h2 id="feature-title" className="visually-hidden">Today's Feature</h2>
           <DataStatus resource={apod} />
           {apod.data
             ? <DailyFeature data={apod.data} />
