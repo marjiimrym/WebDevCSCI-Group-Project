@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/sun.jpg';
 
 export default function ThesunPage() {
@@ -22,6 +23,7 @@ export default function ThesunPage() {
                             <h1 id="page-title" className="object-title">The Sun</h1>
                             <p className="lede object-lede">The star at the centre of our solar system. It holds 99.8 percent of all the mass in it.</p>
                             <p className="object-index">Object 05 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

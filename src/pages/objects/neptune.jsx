@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/neptune.png';
 
 export default function NeptunePage() {
@@ -22,6 +23,7 @@ export default function NeptunePage() {
                             <h1 id="page-title" className="object-title">Neptune</h1>
                             <p className="lede object-lede">The farthest planet from the Sun, a deep-blue ice giant driven by the fastest winds measured on any planet.</p>
                             <p className="object-index">Object 14 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

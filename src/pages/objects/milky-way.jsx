@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/milky-way.jpg';
 
 export default function MilkyWayPage() {
@@ -22,6 +23,7 @@ export default function MilkyWayPage() {
                             <h1 id="page-title" className="object-title">Milky Way Galaxy</h1>
                             <p className="lede object-lede">Our home galaxy: a barred spiral of 100 to 400 billion stars, with a supermassive black hole at its centre.</p>
                             <p className="object-index">Object 23 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

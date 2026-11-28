@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/uranus.png';
 
 export default function UranusPage() {
@@ -22,6 +23,7 @@ export default function UranusPage() {
                             <h1 id="page-title" className="object-title">Uranus</h1>
                             <p className="lede object-lede">An ice giant tipped onto its side, rolling around the Sun with a 98-degree tilt that gives it seasons lasting 21 years each.</p>
                             <p className="object-index">Object 13 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

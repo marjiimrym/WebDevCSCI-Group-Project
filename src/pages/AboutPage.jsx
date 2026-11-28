@@ -18,10 +18,10 @@ export default function AboutPage() {
             <div className="container">
                 <h2 id="glance-title" className="facts-panel__title">Project at a glance</h2>
                 <dl className="facts">
-                    <div className="fact"><dt>Course</dt><dd>CSCI 3230U — Web Development</dd></div>
-                    <div className="fact"><dt>Term</dt><dd>Winter 2026</dd></div>
-                    <div className="fact"><dt>Type</dt><dd>React single-page application</dd></div>
-                    <div className="fact"><dt>Current stage</dt><dd>M1 — Static prototype</dd></div>
+                    <div className="fact"><dt>In the catalogue</dt><dd>26 objects</dd></div>
+                    <div className="fact"><dt>Live data</dt><dd>4 NASA APIs</dd></div>
+                    <div className="fact"><dt>Your favourites</dt><dd>Saved on this device</dd></div>
+                    <div className="fact"><dt>Works with</dt><dd>Keyboard, screen readers, phones</dd></div>
                 </dl>
             </div>
         </section>

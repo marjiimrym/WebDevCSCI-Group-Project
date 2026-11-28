@@ -2864,6 +2864,16 @@ fieldset.field > legend {
     box-shadow: 0 0 0 5px #080914, 0 0 0 7px var(--accent-light);
 }
 
+
+/* Detail page: the heart sits under the title, not pinned to a card corner. */
+.object-favourite {
+    margin-top: 1.5rem;
+}
+
+.object-favourite .favourite-button {
+    position: static;
+}
+
 .favourite-button[aria-pressed="true"] {
     border-color: var(--accent);
     background: rgba(255, 159, 67, 0.18);

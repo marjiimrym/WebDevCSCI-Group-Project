@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/moon.png';
 
 export default function MoonPage() {
@@ -22,6 +23,7 @@ export default function MoonPage() {
                             <h1 id="page-title" className="object-title">The Moon</h1>
                             <p className="lede object-lede">Earth's only natural satellite. Its pull drives our ocean tides, and its far side always faces away from us.</p>
                             <p className="object-index">Object 02 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

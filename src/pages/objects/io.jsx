@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/io.png';
 
 export default function IoPage() {
@@ -22,6 +23,7 @@ export default function IoPage() {
                             <h1 id="page-title" className="object-title">Io</h1>
                             <p className="lede object-lede">The most volcanically active world in the solar system, kept molten by the tidal grip of Jupiter and its sibling moons.</p>
                             <p className="object-index">Object 09 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

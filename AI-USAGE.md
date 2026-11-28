@@ -18,3 +18,18 @@
 - **Prompt:** Let's do my required M3 tasks. Don't edit the code yourself, explain it to me and I'll write it.
 
 - **What it produced** The AI explained the design and suggested the code, and I typed it myself. The favourites logic (toggle, load, save) lives in a plain module so it can be tested with `node --test` without a browser. It is wrapped in a `useFavourites` hook that reads `localStorage` once on start and saves whenever the list changes. Broken or blocked storage falls back to an empty list instead of crashing. I ran the tests, refreshed the browser to confirm favourites persist, and checked the stored value in DevTools.
+
+
+### #8 - Accessibility audit fixes and favourite button on detail pages
+- **Date:** 2026-11-28
+- **Member:** Gamze Esen Erdemir
+- **Tool / model:** Claude (Claude Code)
+- **Files:** `src/pages/ApodPage.jsx`, `src/components/AuthModal.jsx`, `src/components/Header.jsx`, `src/pages/AboutPage.jsx`, `src/context/DetailFavouriteContext.js`, `src/components/DetailFavourite.jsx`, `src/pages/ObjectDetailPage.jsx`, `src/App.jsx`, `src/pages/objects/*.jsx` (one import and one `<DetailFavourite />` line each), `assets/css/styles.css`
+- **Prompt:** Let's move on to my M3 tasks. Don't edit the code yourself; explain each step in detail, one at a time, and I'll write it.
+- **What it produced & what I changed:** I ran the audit myself: Lighthouse Accessibility on all 10 pages (9 scored 100, `/apod` 98), a keyboard-only pass and a 375 px pass. The AI read my results and the code, pointed to the cause of each problem and suggested the fix, which I typed step by step:
+  - **APOD (#62):** a visually hidden `h2` so headings no longer skip from `h1` to `h3`. Lighthouse went from 98 to 100.
+  - **Login modal (#63):** `inert` on `#root` while the modal is open, so Tab cannot reach the page behind it. When it closes, focus goes back to Log in, or to Menu if the menu has collapsed. My first version only focused Log in. The AI's browser test showed focus fell to the top of the page because the menu closes when Log in is clicked, so I added the Menu fallback.
+  - **About (#65):** "Project at a glance" now lists facts about the app instead of an outdated term and stage. The wording was suggested; I chose the four facts.
+  - **Detail favourites (#66):** the per-object profile pages had lost my M2 favourite button. A small context passes the open object's favourite state from `ObjectDetailPage` to a `DetailFavourite` component that reuses my `FavouriteButton`. I added it to the 26 profiles with one VS Code find-and-replace, plus CSS so the heart sits under the title.
+
+  I tested each fix by keyboard in Chrome, re-ran Lighthouse on `/apod`, and checked that `npm test` (36/36), lint (0 errors) and `npm run build` pass.

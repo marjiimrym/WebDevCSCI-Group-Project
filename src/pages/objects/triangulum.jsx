@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/triangulum.jpg';
 
 export default function TriangulumPage() {
@@ -22,6 +23,7 @@ export default function TriangulumPage() {
                             <h1 id="page-title" className="object-title">Triangulum Galaxy</h1>
                             <p className="lede object-lede">The third-largest galaxy in our Local Group and the most distant object visible to the naked eye, 2.7 million light-years away.</p>
                             <p className="object-index">Object 25 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

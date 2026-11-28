@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/proxima-centauri.png';
 
 export default function ProximaCentauriPage() {
@@ -22,6 +23,7 @@ export default function ProximaCentauriPage() {
                             <h1 id="page-title" className="object-title">Proxima Centauri</h1>
                             <p className="lede object-lede">The closest star to the Sun, a cool red dwarf with at least one Earth-sized planet in its habitable zone.</p>
                             <p className="object-index">Object 16 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>
