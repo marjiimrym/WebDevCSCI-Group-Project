@@ -32,7 +32,7 @@ export default function AuthModal({ onClose }) {
     return () => document.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  // While the modal is open, make the page behind it unreachable.
+    // While the modal is open, make the page behind it unreachable. (AI-assisted - see AI-USAGE.md #8)
   useEffect(() => {
     const app = document.getElementById('root');
     app?.setAttribute('inert', '');

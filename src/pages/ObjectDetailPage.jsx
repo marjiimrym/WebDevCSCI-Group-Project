@@ -1,3 +1,4 @@
+// AI-assisted - see AI-USAGE.md #8
 import { lazy } from 'react';
 import { useParams } from 'react-router-dom';
 import NotFoundPage from './NotFoundPage.jsx';
