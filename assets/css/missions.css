@@ -1,0 +1,527 @@
+/* Desinging the page for the missions */
+
+.missions-page {
+  --m-bg: #070b14;
+  --m-surface: #0b111f;
+  --m-surface-2: #0f172a;
+  --m-surface-hover: #131d33;
+  --m-border: rgba(148, 163, 184, 0.16);
+  --m-border-strong: rgba(56, 189, 248, 0.35);
+  --m-text: #f1f5f9;
+  --m-text-muted: #94a3b8;
+  --m-text-dim: #8090a6;
+  --m-cyan: #22d3ee;
+  --m-cyan-soft: rgba(34, 211, 238, 0.12);
+  --m-amber: #fbbf24;
+  background: var(--m-bg);
+  color: var(--m-text);
+  min-height: calc(100vh - var(--header-h));
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem) clamp(3rem, 5vw, 4.5rem);
+}
+
+.missions-shell {
+  width: min(100% - 2 * var(--gutter), 82rem);
+  margin-inline: auto;
+}
+
+.missions-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--m-border);
+}
+
+.missions-header__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.65rem, 1.3rem + 1.35vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.missions-header__subtitle {
+  margin: 0.45rem 0 0;
+  color: var(--m-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 44rem;
+}
+
+.missions-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--m-surface);
+  border: 1px solid var(--m-border);
+}
+
+.missions-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--m-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.missions-tab:hover {
+  color: var(--m-text);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.missions-tab[aria-selected="true"] {
+  color: var(--m-cyan);
+  background: var(--m-cyan-soft);
+  border-color: rgba(34, 211, 238, 0.28);
+}
+
+.missions-tab:focus-visible,
+.missions-btn:focus-visible,
+.news-card__link:focus-visible {
+  outline: 2px solid var(--m-cyan);
+  outline-offset: 2px;
+}
+
+.missions-panel {
+  margin-top: 1.5rem;
+}
+
+.missions-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 10px;
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  background: rgba(251, 191, 36, 0.08);
+  color: #fde68a;
+  font-size: 0.9rem;
+}
+
+.missions-empty {
+  padding: 2.25rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--m-border);
+  background: var(--m-surface);
+  color: var(--m-text-muted);
+  text-align: center;
+}
+
+.missions-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--m-border);
+  background: var(--m-surface-2);
+  color: var(--m-text);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.missions-btn:hover:not(:disabled) {
+  background: var(--m-surface-hover);
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+.missions-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.missions-btn--poll[aria-pressed="true"] {
+  color: var(--m-cyan);
+  background: var(--m-cyan-soft);
+  border-color: var(--m-border-strong);
+}
+
+.iss-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--m-border);
+  background: var(--m-surface);
+  margin-bottom: 1.25rem;
+}
+
+.iss-toolbar__id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--m-text-muted);
+}
+
+.iss-toolbar__norad {
+  color: var(--m-cyan);
+  font-weight: 600;
+}
+
+.iss-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.iss-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.iss-card {
+  border-radius: 14px;
+  border: 1px solid var(--m-border);
+  background: var(--m-surface);
+  padding: 1.25rem;
+}
+
+.iss-map-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.iss-map-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: #060a13;
+}
+
+.iss-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.iss-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: iss-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes iss-pulse {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(1.18); }
+}
+
+.iss-telemetry-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.iss-telemetry-card__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.iss-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.25rem;
+  margin: 0;
+}
+
+.iss-metric dt {
+  font-size: 0.78rem;
+  color: var(--m-text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.iss-metric dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--m-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.iss-metric__value--accent {
+  color: var(--m-cyan) !important;
+}
+
+.iss-horizon-frame {
+  position: relative;
+  aspect-ratio: 16 / 6.2;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--m-border);
+  background: #040812;
+}
+
+.iss-horizon-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: saturate(1.15) contrast(1.06);
+}
+
+.iss-horizon-frame__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.missions-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.missions-subbar__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--m-text-muted);
+}
+
+.missions-subbar__source {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--m-text-dim);
+}
+
+.launches-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.launch-card {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  min-height: 12.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--m-border);
+  background: var(--m-surface);
+  overflow: hidden;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.launch-card:hover {
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.launch-card__media {
+  position: relative;
+  background: var(--m-surface-2);
+  overflow: hidden;
+}
+
+.launch-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.launch-card__body {
+  display: flex;
+  flex-direction: column;
+  padding: 1.05rem 1.2rem;
+  min-width: 0;
+}
+
+.launch-card__status-row {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--m-text-muted);
+}
+
+.launch-card__status {
+  color: var(--m-cyan);
+  font-weight: 600;
+}
+
+.launch-card__status.is-tbc {
+  color: var(--m-amber);
+}
+
+.launch-card__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.launch-card__desc {
+  margin: 0.5rem 0 0.85rem;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: var(--m-text-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.launch-card__meta {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--m-text-dim);
+  overflow-wrap: anywhere;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--m-border);
+  background: var(--m-surface);
+  overflow: hidden;
+  transition: border-color 180ms ease;
+}
+
+.news-card:hover {
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.news-card__media {
+  aspect-ratio: 16 / 9.5;
+  background: var(--m-surface-2);
+  overflow: hidden;
+}
+
+.news-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.news-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.15rem 1.2rem 1.2rem;
+  min-width: 0;
+}
+
+.news-card__meta {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--m-text-muted);
+}
+
+.news-card__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.news-card__summary {
+  margin: 0.6rem 0 1rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--m-text-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.news-card__link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  color: var(--m-cyan);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.news-card__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1040px) {
+  .iss-grid { grid-template-columns: 1fr; }
+  .launches-grid { grid-template-columns: 1fr; }
+  .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .launch-card { grid-template-columns: 1fr; }
+  .launch-card__media { aspect-ratio: 16 / 9; }
+  .news-grid { grid-template-columns: 1fr; }
+  .missions-tabs { width: 100%; }
+  .missions-tab { flex: 1 1 auto; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iss-pulse-ring { animation: none; }
+}
