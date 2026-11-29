@@ -1,4 +1,5 @@
 "use client";
+// AI-assisted - see AI-USAGE.md #6
 
 import * as React from "react";
 

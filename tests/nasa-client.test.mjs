@@ -63,3 +63,19 @@ test('blocked or corrupt browser storage cannot prevent fetching and rendering l
   assert.deepEqual(resource.getSnapshot().data, data);
   assert.equal(resource.getSnapshot().error, null);
 });
+
+// AI-assisted - see AI-USAGE.md #10.
+test('leaving the page or changing the search cancels the in-flight request without an error', async () => {
+  let seen;
+  const resource = createResource('images', 'mars', { storage: null, fetchImpl: (url, { signal }) => {
+    seen = signal;
+    return new Promise((resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason)));
+  } });
+  const unsubscribe = resource.subscribe(() => {});
+  assert.equal(seen.aborted, false);
+  unsubscribe();
+  assert.equal(seen.aborted, true);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(resource.getSnapshot().loading, false);
+  assert.equal(resource.getSnapshot().error, null);
+});

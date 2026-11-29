@@ -20,6 +20,60 @@
 - **What it produced** The AI explained the design and suggested the code, and I typed it myself. The favourites logic (toggle, load, save) lives in a plain module so it can be tested with `node --test` without a browser. It is wrapped in a `useFavourites` hook that reads `localStorage` once on start and saves whenever the list changes. Broken or blocked storage falls back to an empty list instead of crashing. I ran the tests, refreshed the browser to confirm favourites persist, and checked the stored value in DevTools.
 
 
+### #3 - Asteroid page data loading, search, filter and sort
+- **Date:** 2026-10-13
+- **Member:** Dhruv Thakar
+- **Tool / model:** Not recorded at the time.
+- **Files:** `assets/js/asteroid-filters.js`, `assets/js/asteroids.js`, `pages/asteroids.html`, `tests/asteroid-filters.test.mjs`
+- **Prompt:** Not saved at the time.
+- **What it produced & what I changed:** The asteroid page loads the saved `data/asteroids.json` sample and can be searched by name, filtered by hazard and sorted. The filter/sort logic has no DOM code, so `tests/asteroid-filters.test.mjs` runs it in Node. This entry was written on 2026-11-29 from the commit history (`5c633df`); the original entry was never committed.
+
+### #4 - Start the React migration
+- **Date:** 2026-10-29
+- **Member:** Dhruv Thakar
+- **Tool / model:** OpenAI Codex (GPT-6 family); account tier not available to the assistant.
+- **Files:** `package.json`, `package-lock.json`, `vite.config.js`, `eslint.config.js`, `playwright.config.js`, `src/**` (`App.jsx`, `main.jsx`, `Header.jsx`, `Footer.jsx`, `HomePage.jsx`), `index.html`, `.gitignore`, `assets/js/asteroids.js`, `data/objects.json`, `pages/mars.html`, `pages/saturn.html`, `pages/galaxy.html`, `tests/browser/migration.spec.js`, `README.md`, `docs/REACT_MIGRATION_PLAN.md`
+- **Prompt (verbatim):**
+
+  ```text
+  start the migration plan
+  ```
+
+- **What it produced & what I changed:** Converted the existing homepage markup into React components while keeping its stylesheet, added Vite and npm tooling, corrected image paths, and kept the legacy pages and asteroid sample loading in the production build. Added production browser regression checks and setup/progress documentation. Lint, the production build, five logic tests and four production browser checks passed; desktop and mobile screenshots were inspected. This entry was first written in commit `ebcad17`, removed by mistake in `79e09ee`, and restored here.
+
+### #5 - Live NASA data through an Express backend
+- **Date:** 2026-11-01
+- **Member:** Dhruv Thakar
+- **Tool / model:** Not recorded at the time.
+- **Files:** `server/app.js`, `server/cache.js`, `server/config.js`, `server/index.js`, `server/normalize.js`, `server/service.js`, `server/upstream.js`, `shared/nasa-contract.js`, `src/lib/nasa-client.js`, `src/hooks/useNasa.js`, `src/components/DataStatus.jsx`, `src/components/NasaHighlights.jsx`, `src/components/NasaImageSearch.jsx`, `src/pages/AsteroidsPage.jsx`, `src/pages/ExplorePage.jsx`, `src/pages/HomePage.jsx`, `assets/js/asteroid-filters.js`, `scripts/check-nasa.mjs`, `scripts/fetch-asteroids.mjs`, `tests/nasa-*.test.mjs`, `tests/fixtures/nasa.mjs`, `tests/browser/nasa.spec.js`, `tests/browser/nasa-mocks.js`, `tests/start-browser-server.mjs`, `docs/LIVE_NASA_API.md`, `docs/LIVE_API_PR.md`
+- **Prompt:** Not saved at the time.
+- **What it produced & what I changed:** An Express service that calls the NASA APIs (asteroids, APOD, image search, DONKI solar flares) with the key kept on the server, normalises each response into one shared shape checked by `shared/nasa-contract.js`, and caches the last good response on disk. In the browser, `nasa-client.js` and the `useNasa` hook share one request per resource, keep the last good data in `localStorage`, and label offline or fallback data in `DataStatus`. Unit tests cover the cache, normalisation, upstream errors and the client; browser tests use mocked NASA responses. This entry was written on 2026-11-29 from the commit history (`d227998`).
+
+### #6 - Landing hero sky, Vercel deployment and CI fixes
+- **Date:** 2026-11-25
+- **Member:** Dhruv Thakar
+- **Tool / model:** Claude (Claude Code)
+- **Files:** `src/components/ui/halftone-nebula.jsx`, `src/components/ui/HeroBackdrop.jsx`, `src/pages/HomePage.jsx`, `src/components/Header.jsx`, `index.html`, `src/main.jsx`, `assets/css/styles.css`, `assets/css/nasa.css`, `vercel.json`, `.gitignore`, `tests/browser/migration.spec.js`
+- **Prompt:** Not saved verbatim. I asked Claude to build the animated night-sky hero, deploy the app to Vercel, solve the PR #59 merge conflicts and fix the failing CI tests.
+- **What it produced & what I changed:**
+  - **Hero sky (`406fa4e`):** the `HalftoneNebula` WebGL background and the `HeroBackdrop` wrapper used on the landing and page heroes.
+  - **Merge conflict (PR #59):** combined the Header mobile menu with the login controls from the login branch.
+  - **CSP (`3de9691`):** moved the inline hero-entrance script from `index.html` into `src/main.jsx`. The inline script broke the Content Security Policy and made 67 browser tests fail.
+  - **CI WebGL (`f4d96b5`):** CI only has a software WebGL renderer, so the hero now detects it and shows a still sky instead of animating.
+  - **Header (`d1ce361`):** the nav collapses to the Menu button at a wider breakpoint, so it no longer overflows at 768 px.
+  - **Deployment (`a8552ee`):** `vercel.json` and `.gitignore` entries for the Vercel deploy.
+
+  I checked each fix locally with `npm run lint` and the browser tests before pushing.
+
+### #7 - APOD, Space Weather, Gallery and Compare pages
+- **Date:** 2026-11-26
+- **Member:** Dhruv Thakar
+- **Tool / model:** Claude (Claude Code)
+- **Files:** `src/pages/ApodPage.jsx`, `src/pages/SpaceWeatherPage.jsx`, `src/pages/GalleryPage.jsx`, `src/pages/ComparePage.jsx`, `src/pages/MilestonesPage.jsx` (removed), `src/App.jsx`, `src/components/Header.jsx`, `src/components/Footer.jsx`, `src/components/NasaHighlights.jsx`, `src/pages/ExplorePage.jsx`, `src/pages/HomePage.jsx`, `src/pages/AboutPage.jsx`, `src/data/pageMetadata.json`, `src/data/legacyRoutes.json`, `assets/css/styles.css`, `playwright.config.js`, `tests/browser/migration.spec.js`, `tests/browser/nasa.spec.js`
+- **Prompt:** Not saved verbatim. I asked Claude to remove the Milestones page and suggest separate pages for the NASA data we already load; I picked these four.
+- **What it produced & what I changed:** Removed the Milestones page and its route. Each NASA data source now has its own page: APOD, Space Weather (DONKI solar flares, with the flare list pulled out of `NasaHighlights`), Gallery (the image search moved off Explore) and Compare (two catalogue objects side by side with computed ratios). It also added the routes, nav and footer links, page titles, responsive CSS and browser tests for each page. The header breakpoint was raised again so the longer nav does not wrap at 1440 px. Merged in PR #60.
+
+
 ### #8 - Accessibility audit fixes and favourite button on detail pages
 - **Date:** 2026-11-28
 - **Member:** Gamze Esen Erdemir
@@ -48,3 +102,25 @@
   - **Mobile menu and Missions tabs (#73):** on a 375×341 screen the menu sheet ran off the bottom and Tab went behind it. The sheet now scrolls within the screen and closes when focus leaves it. The Missions tabs now support ← → Home End with only the selected tab in the Tab order (ARIA tabs pattern). The `onKeyDown` handler was suggested by the AI; I tested every key.
 
   I checked each fix by keyboard in Chrome and re-ran Lighthouse/axe; lint 0 errors, unit 36/36, browser tests pass.
+
+
+### #10 - Cancel in-flight NASA requests on unmount or a new search
+- **Date:** 2026-11-29
+- **Member:** Dhruv Thakar
+- **Tool / model:** Claude (Claude Code)
+- **Files:** `src/lib/nasa-client.js`, `tests/nasa-client.test.mjs`, plus the `AI-USAGE.md` #6/#7 marker comments in `src/components/ui/halftone-nebula.jsx`, `src/components/ui/HeroBackdrop.jsx`, `src/pages/ApodPage.jsx`, `src/pages/SpaceWeatherPage.jsx`, `src/pages/GalleryPage.jsx`, `src/pages/ComparePage.jsx`
+- **Prompt (verbatim):**
+
+  ```text
+  Latest Status: Events (#69, #72) and Missions (#70) are merged, all tests green. Still open before the deadline:
+  @marjii : AI-USAGE entry for Missions (the page says AI was used for the ISS map), the public URL in the README, and the Firebase login error.
+  @Demon King Meliodas : AI-USAGE entries #3–#7, and cancelling in-flight NASA requests on unmount/new search (M3 requirement, only a timeout right now).
+
+  what do i have to do in this canse
+  ```
+
+  ```text
+  lets do it all please
+  ```
+
+- **What it produced & what I changed:** Each NASA resource now has an `AbortController`. Its signal is combined with the existing 40 s timeout (`AbortSignal.any`), and it is aborted when the last component stops listening. That covers both cases: leaving the page unmounts the component, and a new search switches `useNasa` to a different resource, so React unsubscribes from the old one. A cancelled request clears the loading state without showing an error, and fetches again the next time the page subscribes. The new unit test fails on the old code and passes with the change. Claude also drafted entries #3-#7 from the Git history; where the original prompt or tool was not saved, the entry says so.

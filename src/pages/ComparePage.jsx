@@ -1,3 +1,4 @@
+// AI-assisted - see AI-USAGE.md #7
 import { useSearchParams } from 'react-router-dom';
 import objects from '../../data/objects.json';
 import ObjectCard from '../components/ObjectCard.jsx';

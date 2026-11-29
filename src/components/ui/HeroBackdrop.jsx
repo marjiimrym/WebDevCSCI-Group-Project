@@ -1,3 +1,4 @@
+// AI-assisted - see AI-USAGE.md #6
 import HalftoneNebula from './halftone-nebula.jsx';
 
 /**
