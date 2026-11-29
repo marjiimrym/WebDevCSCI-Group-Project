@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { fetchMissionFeed, readCachedMissionFeed } from '../lib/missions-client.js';
 import earthHorizonImg from '../../assets/images/earth.png';
 import newsFallbackImg from '../../assets/images/openpage.jpg';
+import '../../assets/css/missions.css';
 
 //AI was used for the graphical compoenets such as the map and the marker on the ISS Tracker
 //See AI-USAGE.md
