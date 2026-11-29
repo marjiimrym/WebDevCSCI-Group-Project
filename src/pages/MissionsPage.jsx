@@ -516,6 +516,17 @@ export default function MissionsPage() {
     );
   }
 
+  // ← → Home End move between tabs, as screen readers announce (ARIA tabs pattern). AI-assisted - see AI-USAGE.md #9
+  function handleTabKeyDown(event) {
+    const index = TABS.findIndex(([id]) => id === activeTab);
+    const targets = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: TABS.length - 1 };
+    if (!(event.key in targets)) return;
+    event.preventDefault();
+    const [nextId] = TABS[(targets[event.key] + TABS.length) % TABS.length];
+    selectTab(nextId);
+    document.getElementById(`tab-${nextId}`)?.focus();
+  }
+
   return (
     <main id="main" tabIndex={-1} className="missions-page">
       <div className="missions-shell">
@@ -540,6 +551,8 @@ export default function MissionsPage() {
                 aria-selected={activeTab === id}
                 aria-controls={`panel-${id}`}
                 onClick={() => selectTab(id)}
+                onKeyDown={handleTabKeyDown}
+                tabIndex={activeTab === id ? 0 : -1}
               >
                 {label}
               </button>
