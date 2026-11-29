@@ -33,3 +33,18 @@
   - **Detail favourites (#66):** the per-object profile pages had lost my M2 favourite button. A small context passes the open object's favourite state from `ObjectDetailPage` to a `DetailFavourite` component that reuses my `FavouriteButton`. I added it to the 26 profiles with one VS Code find-and-replace, plus CSS so the heart sits under the title.
 
   I tested each fix by keyboard in Chrome, re-ran Lighthouse on `/apod`, and checked that `npm test` (36/36), lint (0 errors) and `npm run build` pass.
+
+
+
+### #9 - Accessibility check of the Events and Missions pages
+- **Date:** 2026-11-29
+- **Member:** Gamze Esen Erdemir
+- **Tool / model:** Claude (Claude Code)
+- **Files:** `src/data/pageMetadata.json`, `assets/css/events-calendar.css`, `tests/browser/migration.spec.js`, `src/App.jsx`, `src/components/Header.jsx`, `src/lib/missions-client.js`, `server/app.js`, `src/pages/MissionsPage.jsx`, `assets/css/missions.css`, `assets/css/styles.css`
+- **Prompt:** Continue the accessibility audit on the new Events and Missions pages. Explain each step and I'll write it.
+- **What it produced & what I changed:** I ran Lighthouse, a keyboard-only pass and 320/375 px checks on both new pages. The AI measured overflow and ran axe in a headless browser, pointed to the cause of each problem and suggested the fix, which I typed step by step:
+  - **Events (#71, PR #72):** the tab and screen readers announced "Not found" because `/events` was missing from `pageMetadata.json` (Lighthouse still scored 100, since it only checks that a title exists). Lowered the calendar `min-width` so it fits 320 px, and added `/events` to the mobile browser test.
+  - **Missions (PR #70):** to get Maryam's page merged in time I fixed the lint error, a file-name mismatch that broke the build, a broken Gallery error message, and added the route, nav link, page title and tests. `missions.css` was never imported, so the page was unstyled; after importing it, Lighthouse dropped to 97 and axe found 25 contrast failures on the Launches tab, fixed by raising `--m-text-dim` to `#8090a6` (5.2–6.1:1).
+  - **Mobile menu and Missions tabs (#73):** on a 375×341 screen the menu sheet ran off the bottom and Tab went behind it. The sheet now scrolls within the screen and closes when focus leaves it. The Missions tabs now support ← → Home End with only the selected tab in the Tab order (ARIA tabs pattern). The `onKeyDown` handler was suggested by the AI; I tested every key.
+
+  I checked each fix by keyboard in Chrome and re-ran Lighthouse/axe; lint 0 errors, unit 36/36, browser tests pass.

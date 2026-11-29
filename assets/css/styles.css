@@ -2664,6 +2664,9 @@ fieldset.field > legend {
         padding: 0.5rem max(var(--gutter), (100% - var(--container)) / 2) 1rem;
         border-bottom: 1px solid var(--hairline);
         background: rgba(8, 9, 20, 0.97);
+        max-height: calc(100dvh - 100%);
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
 
     .site-nav.is-open .site-nav__list {
