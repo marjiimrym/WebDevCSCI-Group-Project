@@ -12,6 +12,7 @@ const links = [
   ['/apod', 'Daily Image'],
   ['/space-weather', 'Space Weather'],
   ['/compare', 'Compare'],
+  ['/events', 'Events'],
   ['/about', 'About'],
 ];
 

@@ -168,7 +168,7 @@ test('unknown routes have a usable recovery page', async ({ page }) => {
   }
 });
 
-const validRoutes = new Set(['/', '/favourites', '/gallery', '/apod', '/space-weather', '/compare', ...Object.values(legacyRoutes)]);
+const validRoutes = new Set(['/', '/favourites', '/gallery', '/apod', '/space-weather', '/compare', '/events', ...Object.values(legacyRoutes)]);
 for (const route of validRoutes) {
   test(`all local page links point at real routes or section anchors: ${route}`, async ({ page }) => {
     await page.goto(route);
