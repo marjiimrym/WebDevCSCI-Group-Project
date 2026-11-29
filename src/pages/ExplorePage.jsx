@@ -46,7 +46,7 @@ export default function ExplorePage({ favouriteIds, onToggleFavourite }) {
         <div className="sky" aria-hidden="true"></div>
         <div className="container">
           <p className="eyebrow">The catalogue</p>
-          <h1 id="page-title" className="page-hero__title">Explore<br />the cosmos.</h1>
+          <h1 id="page-title" className="page-hero__title">Explore<br />the cosmos</h1>
           <p className="lede page-hero__lede">Twenty-six planets, moons, stars, galaxies and nebulae — from your own backyard to a galaxy 23 million light-years away.</p>
         </div>
       </section>

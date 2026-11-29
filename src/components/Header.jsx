@@ -30,6 +30,11 @@ export default function Header() {
               </NavLink>
             </li>
             <li>
+              <NavLink className="site-nav__link" to="/events">
+                Events
+              </NavLink>
+            </li>
+            <li>
               <NavLink className="site-nav__link" to="/about">
                 About
               </NavLink>

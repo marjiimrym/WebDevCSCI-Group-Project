@@ -8,7 +8,7 @@ export default function MilestonesPage() {
             <div className="orbits" aria-hidden="true"><span className="orbits__body"></span></div>
             <div className="container">
                 <p className="eyebrow">Milestones</p>
-                <h1 id="page-title" className="page-hero__title">From proposal to product.</h1>
+                <h1 id="page-title" className="page-hero__title">From proposal to product</h1>
                 <p className="lede page-hero__lede">Five graded checkpoints take Cosmic Explorer from a team and a topic to a deployed, working application.</p>
                 <dl className="stats">
                     <div className="stat">

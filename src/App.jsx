@@ -10,8 +10,10 @@ import ObjectDetailPage from './pages/ObjectDetailPage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
 import MilestonesPage from './pages/MilestonesPage.jsx';
 import AsteroidsPage from './pages/AsteroidsPage.jsx';
+import EventsPage from './pages/EventsPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import legacyRoutes from './data/legacyRoutes.json';
+
 
 
 function LegacyRedirect({ to }) {
@@ -30,6 +32,7 @@ function LegacyRedirect({ to }) {
           <Route path="/objects/:id" element={<ObjectDetailPage />} />
           <Route path="/favourites" element={<FavouritesPage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/asteroids" element={<AsteroidsPage />} />
+          <Route path="/events" element={<EventsPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/milestones" element={<MilestonesPage />} />
           {Object.entries(legacyRoutes).map(([file, to]) => (
