@@ -130,5 +130,9 @@
   "/compare": {
     "title": "Compare Objects | Cosmic Explorer",
     "description": "Compare the size and distance of any two planets, moons, stars, galaxies or nebulae."
+  },
+  "/events": {
+    "title": "Celestial Events | Cosmic Explorer",
+    "description": "Eclipses, meteor showers, moon phases and seasons, shown on a monthly calendar."
   }
 }

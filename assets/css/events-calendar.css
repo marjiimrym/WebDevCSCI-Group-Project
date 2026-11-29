@@ -15,7 +15,7 @@
 .calendar__legend .calendar__dot, .calendar__event .calendar__dot { background: var(--event-color); }
 
 .calendar__scroll { overflow-x: auto; }
-.calendar { width: 100%; min-width: 20rem; border-collapse: separate; border-spacing: 0.25rem; table-layout: fixed; }
+.calendar { width: 100%; min-width: 17.5rem; border-collapse: separate; border-spacing: 0.25rem; table-layout: fixed; }
 .calendar th { padding: 0.25rem; font-size: 0.8125rem; font-weight: 600; text-align: center; }
 .calendar th abbr { text-decoration: none; }
 
