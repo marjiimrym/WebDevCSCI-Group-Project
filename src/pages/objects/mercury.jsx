@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/mercury.png';
 
 export default function MercuryPage() {
@@ -6,7 +8,7 @@ export default function MercuryPage() {
     <main id="main" tabIndex={-1}>
         <article className="object type-planet" aria-labelledby="page-title">
             <header className="object-hero">
-                <div className="sky" aria-hidden="true"></div>
+                <HeroBackdrop variant="article" />
                 <div className="container">
                     <nav className="breadcrumb" aria-label="Breadcrumb">
                         <ol role="list">
@@ -21,6 +23,7 @@ export default function MercuryPage() {
                             <h1 id="page-title" className="object-title">Mercury</h1>
                             <p className="lede object-lede">The smallest planet and the closest to the Sun, a cratered world of rock with no atmosphere to soften its swings from scorching to freezing.</p>
                             <p className="object-index">Object 04 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/mars.png';
 
 export default function MarsPage() {
@@ -6,7 +8,7 @@ export default function MarsPage() {
     <main id="main" tabIndex={-1}>
         <article className="object type-planet" aria-labelledby="page-title">
             <header className="object-hero">
-                <div className="sky" aria-hidden="true"></div>
+                <HeroBackdrop variant="article" />
                 <div className="container">
                     <nav className="breadcrumb" aria-label="Breadcrumb">
                         <ol role="list">
@@ -21,6 +23,7 @@ export default function MarsPage() {
                             <h1 id="page-title" className="object-title">Mars</h1>
                             <p className="lede object-lede">A cold, dusty desert world with the tallest volcano in the solar system and two tiny moons.</p>
                             <p className="object-index">Object 06 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

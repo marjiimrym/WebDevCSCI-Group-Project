@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/crab-nebula.jpg';
 
 export default function CrabNebulaPage() {
@@ -6,7 +8,7 @@ export default function CrabNebulaPage() {
     <main id="main" tabIndex={-1}>
         <article className="object type-nebula" aria-labelledby="page-title">
             <header className="object-hero">
-                <div className="sky" aria-hidden="true"></div>
+                <HeroBackdrop variant="article" />
                 <div className="container">
                     <nav className="breadcrumb" aria-label="Breadcrumb">
                         <ol role="list">
@@ -21,6 +23,7 @@ export default function CrabNebulaPage() {
                             <h1 id="page-title" className="object-title">Crab Nebula</h1>
                             <p className="lede object-lede">The shredded remains of a supernova that Chinese astronomers recorded in 1054, now powered by a spinning neutron star.</p>
                             <p className="object-index">Object 22 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

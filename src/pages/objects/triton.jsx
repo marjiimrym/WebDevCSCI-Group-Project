@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/triton.png';
 
 export default function TritonPage() {
@@ -6,7 +8,7 @@ export default function TritonPage() {
     <main id="main" tabIndex={-1}>
         <article className="object type-moon" aria-labelledby="page-title">
             <header className="object-hero">
-                <div className="sky" aria-hidden="true"></div>
+                <HeroBackdrop variant="article" />
                 <div className="container">
                     <nav className="breadcrumb" aria-label="Breadcrumb">
                         <ol role="list">
@@ -21,6 +23,7 @@ export default function TritonPage() {
                             <h1 id="page-title" className="object-title">Triton</h1>
                             <p className="lede object-lede">Neptune's largest moon orbits backwards, and its frozen surface erupts geysers of nitrogen — a captured Kuiper Belt world.</p>
                             <p className="object-index">Object 15 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

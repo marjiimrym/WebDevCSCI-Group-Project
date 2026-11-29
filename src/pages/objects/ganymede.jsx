@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/ganymede.png';
 
 export default function GanymedePage() {
@@ -6,7 +8,7 @@ export default function GanymedePage() {
     <main id="main" tabIndex={-1}>
         <article className="object type-moon" aria-labelledby="page-title">
             <header className="object-hero">
-                <div className="sky" aria-hidden="true"></div>
+                <HeroBackdrop variant="article" />
                 <div className="container">
                     <nav className="breadcrumb" aria-label="Breadcrumb">
                         <ol role="list">
@@ -21,6 +23,7 @@ export default function GanymedePage() {
                             <h1 id="page-title" className="object-title">Ganymede</h1>
                             <p className="lede object-lede">The largest moon in the solar system — bigger than the planet Mercury — and the only moon with its own magnetic field.</p>
                             <p className="object-index">Object 10 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

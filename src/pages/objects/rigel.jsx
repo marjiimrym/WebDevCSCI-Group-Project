@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/rigel.png';
 
 export default function RigelPage() {
@@ -6,7 +8,7 @@ export default function RigelPage() {
     <main id="main" tabIndex={-1}>
         <article className="object type-star" aria-labelledby="page-title">
             <header className="object-hero">
-                <div className="sky" aria-hidden="true"></div>
+                <HeroBackdrop variant="article" />
                 <div className="container">
                     <nav className="breadcrumb" aria-label="Breadcrumb">
                         <ol role="list">
@@ -21,6 +23,7 @@ export default function RigelPage() {
                             <h1 id="page-title" className="object-title">Rigel</h1>
                             <p className="lede object-lede">A blue supergiant marking the foot of Orion, shining roughly 120,000 times brighter than the Sun.</p>
                             <p className="object-index">Object 20 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

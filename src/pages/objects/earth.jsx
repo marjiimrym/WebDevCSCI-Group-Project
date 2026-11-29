@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/earth.png';
 
 export default function EarthPage() {
@@ -6,7 +8,7 @@ export default function EarthPage() {
     <main id="main" tabIndex={-1}>
         <article className="object type-planet" aria-labelledby="page-title">
             <header className="object-hero">
-                <div className="sky" aria-hidden="true"></div>
+                <HeroBackdrop variant="article" />
                 <div className="container">
                     <nav className="breadcrumb" aria-label="Breadcrumb">
                         <ol role="list">
@@ -21,6 +23,7 @@ export default function EarthPage() {
                             <h1 id="page-title" className="object-title">Earth</h1>
                             <p className="lede object-lede">The only world known to harbour life, with liquid water oceans covering 71 percent of its surface and a magnetic field that shields it.</p>
                             <p className="object-index">Object 01 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

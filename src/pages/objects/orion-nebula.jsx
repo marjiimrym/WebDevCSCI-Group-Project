@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/orion-nebula.jpg';
 
 export default function OrionNebulaPage() {
@@ -6,7 +8,7 @@ export default function OrionNebulaPage() {
     <main id="main" tabIndex={-1}>
         <article className="object type-nebula" aria-labelledby="page-title">
             <header className="object-hero">
-                <div className="sky" aria-hidden="true"></div>
+                <HeroBackdrop variant="article" />
                 <div className="container">
                     <nav className="breadcrumb" aria-label="Breadcrumb">
                         <ol role="list">
@@ -21,6 +23,7 @@ export default function OrionNebulaPage() {
                             <h1 id="page-title" className="object-title">Orion Nebula</h1>
                             <p className="lede object-lede">A stellar nursery 1,344 light-years away, and the brightest region of star formation visible to the naked eye.</p>
                             <p className="object-index">Object 21 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

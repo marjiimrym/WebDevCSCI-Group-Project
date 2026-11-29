@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import HeroBackdrop from '../../components/ui/HeroBackdrop.jsx';
+import DetailFavourite from '../../components/DetailFavourite.jsx';
 import image0 from '../../../assets/images/sirius.png';
 
 export default function SiriusPage() {
@@ -6,7 +8,7 @@ export default function SiriusPage() {
     <main id="main" tabIndex={-1}>
         <article className="object type-star" aria-labelledby="page-title">
             <header className="object-hero">
-                <div className="sky" aria-hidden="true"></div>
+                <HeroBackdrop variant="article" />
                 <div className="container">
                     <nav className="breadcrumb" aria-label="Breadcrumb">
                         <ol role="list">
@@ -21,6 +23,7 @@ export default function SiriusPage() {
                             <h1 id="page-title" className="object-title">Sirius</h1>
                             <p className="lede object-lede">The brightest star in Earth's night sky, a blue-white star twice the Sun's mass with a faint white dwarf companion.</p>
                             <p className="object-index">Object 17 of 26</p>
+                            <DetailFavourite />
                         </div>
                         <figure className="object-visual">
                             <span className="object-visual__orbit" aria-hidden="true"></span>

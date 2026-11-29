@@ -1,4 +1,4 @@
-import { Suspense, useState } from 'react';
+import { Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -8,11 +8,15 @@ import ExplorePage from './pages/ExplorePage.jsx';
 import FavouritesPage from './pages/FavouritesPage.jsx';
 import ObjectDetailPage from './pages/ObjectDetailPage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
-import MilestonesPage from './pages/MilestonesPage.jsx';
+import ApodPage from './pages/ApodPage.jsx';
+import SpaceWeatherPage from './pages/SpaceWeatherPage.jsx';
+import GalleryPage from './pages/GalleryPage.jsx';
+import ComparePage from './pages/ComparePage.jsx';
 import AsteroidsPage from './pages/AsteroidsPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import legacyRoutes from './data/legacyRoutes.json';
+import useFavourites from './hooks/useFavourites.js';
 
 
 
@@ -27,14 +31,17 @@ function LegacyRedirect({ to }) {
     return (
       <div key={location.pathname} className="page-transition">
         <Routes location={location}>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<HomePage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/explore" element={<ExplorePage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
-          <Route path="/objects/:id" element={<ObjectDetailPage />} />
+          <Route path="/objects/:id" element={<ObjectDetailPage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/favourites" element={<FavouritesPage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/asteroids" element={<AsteroidsPage />} />
           <Route path="/events" element={<EventsPage />} />
+          <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/apod" element={<ApodPage />} />
+          <Route path="/space-weather" element={<SpaceWeatherPage />} />
+          <Route path="/compare" element={<ComparePage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/milestones" element={<MilestonesPage />} />
           {Object.entries(legacyRoutes).map(([file, to]) => (
             <Route key={file} path={file === 'index.html' ? '/index.html' : `/pages/${file}`} element={<LegacyRedirect to={to} />} />
           ))}
@@ -45,13 +52,7 @@ function LegacyRedirect({ to }) {
   }
 
 export default function App() {
-  const [favouriteIds, setFavouriteIds] = useState([]);
-
-  function toggleFavourite(id) {
-    setFavouriteIds((currentIds) => currentIds.includes(id)
-      ? currentIds.filter((currentId) => currentId !== id)
-      : [...currentIds, id]);
-  }
+  const { favouriteIds, toggleFavourite } = useFavourites();
 
 
   /*
@@ -63,13 +64,12 @@ export default function App() {
         <RouteEffects />
         <AppRoutes favouriteIds={favouriteIds} onToggleFavourite={toggleFavourite} />
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<HomePage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/explore" element={<ExplorePage favouriteIds={favouriteIds} onToggleFavourite={toggleFavourite} />} />
           <Route path="/objects/:id" element={<ObjectDetailPage />} />
           <Route path="/favourites" element={<FavouritesPage favouriteIds={favouriteIds} onToggleFavourite={toggleFavourite} />} />
           <Route path="/asteroids" element={<AsteroidsPage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/milestones" element={<MilestonesPage />} />
           {Object.entries(legacyRoutes).map(([file, to]) => (
             <Route key={file} path={file === 'index.html' ? '/index.html' : `/pages/${file}`} element={<LegacyRedirect to={to} />} />
           ))}
