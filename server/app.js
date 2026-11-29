@@ -5,9 +5,10 @@ import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createMissionsService } from './missions.js';
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
-export function createApp(config, service, { serveFrontend = config.production } = {}) {
+export function createApp(config, service, { serveFrontend = config.production, missionsService = createMissionsService(config) } = {}) {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', config.trustProxy);
@@ -15,8 +16,8 @@ export function createApp(config, service, { serveFrontend = config.production }
     directives: {
       defaultSrc: ["'self'"], scriptSrc: ["'self'"], styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'], imgSrc: ["'self'", 'data:', 'https:'],
-      connectSrc: ["'self'", ...config.origins], objectSrc: ["'none'"], frameSrc: ["'none'"],
-      upgradeInsecureRequests: config.production ? [] : null,
+      connectSrc: ["'self'", 'https://api.wheretheiss.at', 'https://ll.thespacedevs.com', 'https://api.spaceflightnewsapi.net', ...config.origins],
+      objectSrc: ["'none'"], frameSrc: ["'none'"],      upgradeInsecureRequests: config.production ? [] : null,
     },
   } }));
   app.use('/api', cors({
@@ -41,16 +42,33 @@ export function createApp(config, service, { serveFrontend = config.production }
       let query = '';
       if (kind === 'images') {
         if (typeof req.query.q !== 'string' || [...req.query.q].some((char) => char.charCodeAt(0) < 32)) {
-          return res.status(400).json({ error: { code: 'INVALID_QUERY', message: 'Enter an image search term (1–120 characters).' } });
+          return res.status(400).json({ error: { code: 'INVALID_QUERY', message: 'Enter an image search term .' } });
         }
         query = req.query.q.trim().replace(/\s+/g, ' ').toLowerCase();
         if (!query || query.length > 120) return res.status(400).json({ error: { code: 'INVALID_QUERY', message: 'Enter an image search term (1–120 characters).' } });
       }
       const result = await service.get(kind, query);
-      // A valid historical fallback remains usable. No-data responses explicitly signal unavailability.
+      //A valid historical fallback remains usable. No-data responses explicitly signal unavailability.
       res.status(['unavailable', 'disabled'].includes(result.meta.source) ? 503 : 200).json(result);
     });
   }
+  //Missions feature: cached backend routes for /api/iss, /api/launches, and /api/news.
+  for (const kind of ['iss', 'launches', 'news']) {
+    app.get(`/api/${kind}`, async (req, res) => {
+      if (Object.keys(req.query).length > 0) {
+        return res.status(400).json({ error: { code: 'INVALID_QUERY', message: 'this is an unsupported query parameter.' } });
+      }
+      const result = await missionsService.get(kind);
+      res.status(['unavailable', 'disabled'].includes(result.meta.source) ? 503 : 200).json(result);
+    });
+  }
+
+
+
+
+
+
+
   app.use('/api', (_req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: 'API route not found.' } }));
   if (serveFrontend) {
     app.use('/assets', express.static(path.join(dist, 'assets'), { immutable: true, maxAge: '1y' }));
