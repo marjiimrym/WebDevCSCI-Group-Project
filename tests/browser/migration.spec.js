@@ -168,7 +168,7 @@ test('unknown routes have a usable recovery page', async ({ page }) => {
   }
 });
 
-const validRoutes = new Set(['/', '/favourites', '/gallery', '/apod', '/space-weather', '/compare', ...Object.values(legacyRoutes)]);
+const validRoutes = new Set(['/', '/favourites', '/gallery', '/apod', '/space-weather', '/compare', '/events', ...Object.values(legacyRoutes)]);
 for (const route of validRoutes) {
   test(`all local page links point at real routes or section anchors: ${route}`, async ({ page }) => {
     await page.goto(route);
@@ -191,7 +191,7 @@ test('pages fit mobile screens and use a single HTML entry point', async ({ page
   expect(existsSync('pages') ? readdirSync('pages').filter((name) => name.endsWith('.html')) : []).toEqual([]);
   for (const width of [320, 390, 641, 768]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const route of ['/', '/explore', '/objects/mars', '/asteroids', '/about', '/favourites', '/gallery', '/apod', '/space-weather', '/compare']) {
+    for (const route of ['/', '/explore', '/objects/mars', '/asteroids', '/about', '/favourites', '/gallery', '/apod', '/space-weather', '/compare', '/events']) {
       await page.goto(route);
       await expect(page.locator('#root h1')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${width}px: ${route}`).toBe(true);
