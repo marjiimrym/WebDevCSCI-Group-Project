@@ -42,7 +42,7 @@ export function createApp(config, service, { serveFrontend = config.production, 
       let query = '';
       if (kind === 'images') {
         if (typeof req.query.q !== 'string' || [...req.query.q].some((char) => char.charCodeAt(0) < 32)) {
-          return res.status(400).json({ error: { code: 'INVALID_QUERY', message: 'Enter an image search term .' } });
+          return res.status(400).json({ error: { code: 'INVALID_QUERY', message: 'Enter an image search term (1–120 characters).' } });
         }
         query = req.query.q.trim().replace(/\s+/g, ' ').toLowerCase();
         if (!query || query.length > 120) return res.status(400).json({ error: { code: 'INVALID_QUERY', message: 'Enter an image search term (1–120 characters).' } });

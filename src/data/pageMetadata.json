@@ -134,5 +134,9 @@
   "/events": {
     "title": "Celestial Events | Cosmic Explorer",
     "description": "Eclipses, meteor showers, moon phases and seasons, shown on a monthly calendar."
+  },
+  "/missions": {
+    "title": "Missions, ISS & Space News | Cosmic Explorer",
+    "description": "Track the International Space Station live, see upcoming rocket launches and read the latest spaceflight news."
   }
 }

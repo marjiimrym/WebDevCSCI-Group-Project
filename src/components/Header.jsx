@@ -13,6 +13,7 @@ const links = [
   ['/space-weather', 'Space Weather'],
   ['/compare', 'Compare'],
   ['/events', 'Events'],
+  ['/missions', 'Missions'],
   ['/about', 'About'],
 ];
 
