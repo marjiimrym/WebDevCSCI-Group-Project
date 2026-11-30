@@ -8,6 +8,8 @@ Cosmic Explorer
 
 Cosmic Explorer is a React single-page application for exploring astronomy and space discovery data. All pages render from JSX using React Router.
 
+**Live site:** [https://web-dev-csci-group-project.vercel.app](https://web-dev-csci-group-project.vercel.app)
+
 ## Run locally
 
 Use Node.js 22.13 or newer on the Node 22 release line, or Node.js 24 or newer.
@@ -20,7 +22,7 @@ npm run dev
 
 Open the URL printed by Vite. This starts Vite and the Express API together. The landing page is at `/`, and the catalogue is at `/explore`. See the [live NASA setup and deployment guide](docs/LIVE_NASA_API.md) for environment variables, refresh schedules, caching and outage behaviour.
 
-The routes are `/`, `/explore`, `/objects/:id`, `/favourites`, `/asteroids`, `/about`, and `/milestones`. All 26 object profiles retain their original facts, images, sections, and previous/next links. Old `/pages/*.html` URLs redirect to the matching React routes, including `/pages/thesun.html` → `/objects/sun`. Unknown URLs show a recovery page. No NASA key is needed to browse the saved asteroid sample.
+The routes are `/`, `/explore`, `/objects/:id`, `/favourites`, `/asteroids`, `/gallery`, `/apod`, `/space-weather`, `/compare`, `/events`, `/missions` and `/about`. All 26 object profiles retain their original facts, images, sections, and previous/next links. Old `/pages/*.html` URLs redirect to the matching React routes, including `/pages/thesun.html` → `/objects/sun`. Unknown URLs show a recovery page. No NASA key is needed to browse the saved asteroid sample.
 
 ```sh
 npm run lint
@@ -51,12 +53,16 @@ Curated image sources live in `assets/images/`. React imports them through Vite 
 
 - React Router for every page, with legacy URL redirects and a not-found page
 - Local catalogue data from `data/objects.json`
-- Favourite state and reusable `FavouriteButton` component
+- Favourites saved in `localStorage` by a tested `useFavourites` hook, with a `FavouriteButton` on every profile; synced to Firestore when logged in
 - All 26 object detail pages with full facts and sections
 - Search, filters, and sorting for objects and asteroids, stored in URL parameters
-- Responsive layouts and accessibility support
+- Responsive from 320 px; Lighthouse Accessibility 100 on every page, plus keyboard and screen-reader checks
 - Live NASA asteroids, daily APOD feature, searchable NASA imagery and DONKI solar flares
 - Persistent server cache, automatic refresh, last-update timestamps and labelled offline/sample states
+- Events: a 2027 astronomy calendar with eclipses, meteor showers, moon phases and seasons
+- Missions: live ISS tracker, upcoming launches (Launch Library 2) and space news (Spaceflight News API)
+- Email/password log-in and sign-up with Firebase Authentication
+- Unit tests (`node --test`) and Playwright browser tests, run by GitHub Actions on every push
 
 ## Team Members & Roles
 
@@ -66,25 +72,24 @@ Curated image sources live in `assets/images/`. React imports them through Vite 
 * Build the main Explore page
 * Implement reusable UI components
 
-### Member 2 - API / Data - Dhruv
+### Members 2 - API / Data and Search / Filtering - Dhruv
+
+The course defines five roles and our team has four members, so Dhruv covers both.
 
 * Research and integrate the NASA API
 * Define the application's data structure
 * Handle API data mapping and sample data
-
-### Member 3 - Search / Filtering - Dhruv
-
 * Design and implement search functionality
 * Implement filtering and sorting
 * Build the search results interface
 
-### Member 4 - Object Details / Missions - Nithin
+### Member 3 - Object Details / Missions - Nithin
 
 * Build astronomical object detail pages
 * Design mission-related interfaces
 * Create detailed object and mission views
 
-### Member 5 - UI / Accessibility - Gamze
+### Member 4 - UI / Accessibility - Gamze
 
 * Develop responsive layouts
 * Implement accessibility requirements
@@ -113,3 +118,10 @@ The React application also uses local catalogue data from
 `data/objects.json`.
 
 Live integration now uses NeoWs, the new APOD WordPress endpoint, the NASA Image and Video Library, and the current CCMC DONKI endpoint. The existing asteroid JSON remains the emergency historical fallback. The curated catalogue and exoplanet contributor's data are preserved. See [the integration guide](docs/LIVE_NASA_API.md) for the API contract, tests, deployment constraints and changed-file map.
+
+
+The Missions page also uses three open, non-NASA APIs, called through the same Express server and cache:
+
+- [Where the ISS at?](https://wheretheiss.at/) for the station's live position
+- [Launch Library 2](https://thespacedevs.com/llapi) for upcoming launches
+- [Spaceflight News API](https://spaceflightnewsapi.net/) for news
