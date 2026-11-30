@@ -69,3 +69,12 @@
 - If I have implemented a login feature using firebase and everytime I try to create an account it says "Something went wrong. Try again" What is the root cause of this failure, why is it happening and what can I do to fix it. Explain to me in steps.
 - Do I have to change anything for the csp to call the firebase server?
 - **What it produced & what I changed:** AI assisted with structuring `AuthContext.jsx`, `AuthModal.jsx` (login/signup mode toggle, confirm-password check, and `friendlyError` Firebase error-code mapping), and syncing guest `localStorage` favourites with `users/{uid}` in Firestore. I configured our Firebase project in `src/firebase.js`, added the `users/{uid}` bootstrap write in `signup()`, updated Helmet CSP `connectSrc` in `server/app.js` to allow Firebase endpoints, and tested account creation, sign-in/sign-out, and favourite persistence across reloads. 
+
+
+### #12 - Cancel stale NASA requests with AbortController
+- **Date:** 2026-11-30
+- **Member:** Gamze Esen Erdemir
+- **Tool / model:** Claude (Claude Code)
+- **Files:** `src/lib/nasa-client.js`, `tests/nasa-client.test.mjs`
+- **Prompt:** Check our app against the M3 rubric. It asks for an AbortController that cancels stale requests; explain step by step how to add it and I'll write it.
+- **What it produced & what I changed:** NASA requests only had a 40-second timeout, so a request kept running after the user left the page or started a new Gallery search. The AI explained where the client's subscriptions end and suggested the change, which I typed: each request gets its own `AbortController`; when the last component using that data unsubscribes, the request is aborted; an aborted request is not shown as an error, while the 40 s timeout still is (`AbortSignal.any`, with a fallback for older browsers). I wrote a unit test with a fetch that only stops when aborted, and checked that it fails without the change and passes with it. Lint 0 errors, unit 42/42, browser 81/81.
