@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { fetchMissionFeed, readCachedMissionFeed } from '../lib/missions-client.js';
+import { fetchMissionFeed, readCachedMissionFeed } from '../lib/missions_client.js';
 import earthHorizonImg from '../../assets/images/earth.png';
 import newsFallbackImg from '../../assets/images/openpage.jpg';
 

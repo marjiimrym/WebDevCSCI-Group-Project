@@ -127,6 +127,10 @@
     "title": "Space Weather | Cosmic Explorer",
     "description": "Solar flares recorded by NASA’s DONKI database over the past seven days."
   },
+  "/missions": {
+    "title": "Missions, ISS & Space News | Cosmic Explorer",
+    "description": "Live International Space Station tracking, upcoming Launch Library 2 orbital manifest, and Spaceflight News dispatches."
+  },
   "/compare": {
     "title": "Compare Objects | Cosmic Explorer",
     "description": "Compare the size and distance of any two planets, moons, stars, galaxies or nebulae."

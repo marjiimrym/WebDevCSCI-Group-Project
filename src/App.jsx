@@ -16,6 +16,7 @@ import AsteroidsPage from './pages/AsteroidsPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import legacyRoutes from './data/legacyRoutes.json';
 import useFavourites from './hooks/useFavourites.js';
+import MissionsPage from './pages/MissionsPage.jsx';
 
 
 function LegacyRedirect({ to }) {
@@ -38,6 +39,7 @@ function LegacyRedirect({ to }) {
           <Route path="/apod" element={<ApodPage />} />
           <Route path="/space-weather" element={<SpaceWeatherPage />} />
           <Route path="/compare" element={<ComparePage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
+          <Route path="/missions" element={<MissionsPage />} />
           <Route path="/about" element={<AboutPage />} />
           {Object.entries(legacyRoutes).map(([file, to]) => (
             <Route key={file} path={file === 'index.html' ? '/index.html' : `/pages/${file}`} element={<LegacyRedirect to={to} />} />

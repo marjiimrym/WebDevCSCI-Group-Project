@@ -23,6 +23,7 @@ export default function Footer() {
                         <li><Link to="/gallery">Gallery</Link></li>
                         <li><Link to="/apod">Daily Image</Link></li>
                         <li><Link to="/space-weather">Space Weather</Link></li>
+                        <li><Link to="/missions">Missions</Link></li>
                         <li><Link to="/compare">Compare</Link></li>
                         <li><Link to="/about">About</Link></li>
                     </ul>
