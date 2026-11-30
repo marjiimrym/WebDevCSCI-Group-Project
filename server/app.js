@@ -16,7 +16,17 @@ export function createApp(config, service, { serveFrontend = config.production, 
     directives: {
       defaultSrc: ["'self'"], scriptSrc: ["'self'"], styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'], imgSrc: ["'self'", 'data:', 'https:'],
-      connectSrc: ["'self'", 'https://api.wheretheiss.at', 'https://ll.thespacedevs.com', 'https://api.spaceflightnewsapi.net', ...config.origins],
+      connectSrc: [
+        "'self'",
+        'https://api.wheretheiss.at',
+        'https://ll.thespacedevs.com',
+        'https://api.spaceflightnewsapi.net',
+        'https://identitytoolkit.googleapis.com',
+        'https://securetoken.googleapis.com',
+        'https://firestore.googleapis.com',
+        'https://www.googleapis.com',
+        ...config.origins,
+      ],
       objectSrc: ["'none'"], frameSrc: ["'none'"],      upgradeInsecureRequests: config.production ? [] : null,
     },
   } }));
