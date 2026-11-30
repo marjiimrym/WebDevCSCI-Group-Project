@@ -46,6 +46,26 @@
   - **Events (#71, PR #72):** the tab and screen readers announced "Not found" because `/events` was missing from `pageMetadata.json` (Lighthouse still scored 100, since it only checks that a title exists). Lowered the calendar `min-width` so it fits 320 px, and added `/events` to the mobile browser test.
   - **Missions (PR #70):** to get Maryam's page merged in time I fixed the lint error, a file-name mismatch that broke the build, a broken Gallery error message, and added the route, nav link, page title and tests. `missions.css` was never imported, so the page was unstyled; after importing it, Lighthouse dropped to 97 and axe found 25 contrast failures on the Launches tab, fixed by raising `--m-text-dim` to `#8090a6` (5.2–6.1:1).
   - **Mobile menu and Missions tabs (#73):** on a 375×341 screen the menu sheet ran off the bottom and Tab went behind it. The sheet now scrolls within the screen and closes when focus leaves it. The Missions tabs now support ← → Home End with only the selected tab in the Tab order (ARIA tabs pattern). The `onKeyDown` handler was suggested by the AI; I tested every key.
-  - **About and footer (#75, PR #76):** the About page listed two NASA APIs we don't use (Mars Rover Photos, Earth Imagery) and still called the React app "Next". It now lists the four APIs we call with the page that uses each, plus the three Missions sources, and marks React as "Now". Events and Missions were added to the footer in the header's order. The AI suggested the wording; I checked each claim against the app.
+ 
+### #10 - Missions page UI, ISS tracker map, and API caching pipeline
+- **Date:** 2026-11-27
+- **Member:** Maryam
+- **Tool / model:**  Claude (Claude Code)
+- **Files:** `src/pages/MissionsPage.jsx`, `src/lib/missions-client.js`, `shared/missions-contract.js`, `server/missions.js`, `server/app.js`, ``, `tests/missions.test.mjs`, `tests/browser/missions.spec.js`
+- **Prompt:**
+- Explain to me step by step how I should implement the Where is the ISS at? API to ensure there is minimal issues in caching.
+- Why is it crucial to have a client-side missions fetcher and demonstrate the steps needed to implement.
+- How can I create a world map so that there is a visual representation for the ISS marker graphics?
 
-  I checked each fix by keyboard in Chrome and re-ran Lighthouse/axe; lint 0 errors, unit 36/36, browser tests pass.
+- **What it produced & what I changed:** AI helped generate the equirectangular SVG world map and ISS marker graphics in `MissionsPage.jsx`, the in-memory TTL proxy service in `server/missions.js`, and starter unit/browser tests for the `/missions` tabs. I reviewed and adapted the normalization and fallback logic across `shared/missions-contract.js` and `src/lib/missions-client.js`, wired `/api/iss`, `/api/launches`, and `/api/news` in `server/app.js`, adjusted text and layout in `assets/css/missions.css`, and verified everything with `npm test`, `npm run lint`, and Playwright checks.
+
+
+### #11 - Firebase email/password login and Firestore favourites sync
+- **Date:** 2026-11-28
+- **Member:** Maryam
+- **Tool / model:** Claude
+- **Files:** `src/firebase.js`, `src/context/AuthContext.jsx`, `src/components/AuthModal.jsx`, `src/components/Header.jsx`, `src/hooks/useFavourites.js`, `server/app.js`
+- **Prompt:**
+- If I have implemented a login feature using firebase and everytime I try to create an account it says "Something went wrong. Try again" What is the root cause of this failure, why is it happening and what can I do to fix it. Explain to me in steps.
+- Do I have to change anything for the csp to call the firebase server?
+- **What it produced & what I changed:** AI assisted with structuring `AuthContext.jsx`, `AuthModal.jsx` (login/signup mode toggle, confirm-password check, and `friendlyError` Firebase error-code mapping), and syncing guest `localStorage` favourites with `users/{uid}` in Firestore. I configured our Firebase project in `src/firebase.js`, added the `users/{uid}` bootstrap write in `signup()`, updated Helmet CSP `connectSrc` in `server/app.js` to allow Firebase endpoints, and tested account creation, sign-in/sign-out, and favourite persistence across reloads. 
