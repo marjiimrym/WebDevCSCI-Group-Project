@@ -1,4 +1,5 @@
 //this file is responsible for the client-side Missions data fetcher with localStorage fallback caching
+//See AI-USAGE.md #10
 
 import { MISSION_ENDPOINTS, MISSION_NORMALIZERS } from '../../shared/missions-contract.js';
 
