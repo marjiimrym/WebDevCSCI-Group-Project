@@ -5,7 +5,6 @@ import { AuthProvider } from './context/AuthContext.jsx';
 import App from './App.jsx';
 import '../assets/css/styles.css';
 import '../assets/css/nasa.css';
-import '../assets/css/missions.css';
 
 // Turns on the one-time hero entrance (styles.css). Set here, not inline in
 // index.html, because the server's CSP only allows scripts from 'self'.

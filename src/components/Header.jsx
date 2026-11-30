@@ -11,7 +11,6 @@ const links = [
   ['/gallery', 'Gallery'],
   ['/apod', 'Daily Image'],
   ['/space-weather', 'Space Weather'],
-  ['/missions', 'Missions'],
   ['/compare', 'Compare'],
   ['/events', 'Events'],
   ['/missions', 'Missions'],
@@ -46,11 +45,12 @@ export default function Header() {
           <span className="brand__mark" aria-hidden="true"></span>
           <span className="brand__name">Cosmic Explorer</span>
         </Link>
-
+        {/* Close the menu when focus leaves it, so the focused element is never hidden behind the open sheet (WCAG 2.4.11). */}
         <nav
           className={`site-nav${open ? ' is-open' : ''}`}
           aria-label="Main"
           onClick={(event) => event.target.closest('a, .site-nav__auth button') && setOpen(false)}
+          onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
         >
           <button
             className="nav-toggle"
