@@ -62,7 +62,7 @@ export function createResource(kind, query = '', {
       try {
         const suffix = kind === 'images' ? `?${new URLSearchParams({ q: query })}` : '';
         const response = await fetchImpl(`${configuredBase}/api/${kind}${suffix}`, {
-          // Stops when cancelled as stale (see unsubscribe below) or after 40 s. AI-assisted - see AI-USAGE.md #10
+          // Stops when cancelled as stale (see unsubscribe below) or after 40 s. AI-assisted - see AI-USAGE.md #12
           signal: AbortSignal.any ? AbortSignal.any([request.signal, AbortSignal.timeout(40000)]) : request.signal, headers: { Accept: 'application/json' },
         });
         const parsed = schema.safeParse(await response.json());
@@ -105,7 +105,7 @@ export function createResource(kind, query = '', {
       return () => {
         listeners.delete(listener);
         if (!listeners.size) {
-          // Nobody shows this data any more (page left or a new search): cancel the stale request. AI-assisted - see AI-USAGE.md #10
+          // Nobody shows this data any more (page left or a new search): cancel the stale request. AI-assisted - see AI-USAGE.md #12
           controller?.abort();
           inFlight = null;
           lastAttempt = 0;

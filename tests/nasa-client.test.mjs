@@ -64,7 +64,7 @@ test('blocked or corrupt browser storage cannot prevent fetching and rendering l
   assert.equal(resource.getSnapshot().error, null);
 });
 
-// AI-assisted - see AI-USAGE.md #10
+// AI-assisted - see AI-USAGE.md #12
 test('a request still running is cancelled when the last subscriber leaves (stale request)', async () => {
   let signal;
   const resource = createResource('asteroids', '', { storage: null, fetchImpl: (url, options) => {

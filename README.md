@@ -69,7 +69,7 @@ Curated image sources live in `assets/images/`. React imports them through Vite 
 ### Member 1 - Project Lead / Frontend - Maryam
 
 * Coordinate project structure and development
-* Build the main Explore page
+* Build the main Explore page, Missions Page, and implement login/create an account feature
 * Implement reusable UI components
 
 ### Members 2 - API / Data and Search / Filtering - Dhruv
