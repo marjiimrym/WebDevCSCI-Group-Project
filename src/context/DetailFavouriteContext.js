@@ -1,3 +1,4 @@
+// AI-assisted - see AI-USAGE.md #8
 import { createContext } from 'react';
 
 // Shares the open object's favourite state with its detail page,

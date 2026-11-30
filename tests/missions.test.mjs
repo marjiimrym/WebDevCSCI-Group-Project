@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeIss, normalizeLaunches, normalizeNews } from '../shared/missions-contract.js';
 import { createMissionsService } from '../server/missions.js';
-import { fetchMissionFeed } from '../src/lib/missions_client.js';
+import { fetchMissionFeed } from '../src/lib/missions-client.js';
 
 test('normalizeIss formats Where the ISS at? telemetry', () => {
   const iss = normalizeIss({

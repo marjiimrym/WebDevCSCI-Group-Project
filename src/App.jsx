@@ -13,10 +13,13 @@ import SpaceWeatherPage from './pages/SpaceWeatherPage.jsx';
 import GalleryPage from './pages/GalleryPage.jsx';
 import ComparePage from './pages/ComparePage.jsx';
 import AsteroidsPage from './pages/AsteroidsPage.jsx';
+import EventsPage from './pages/EventsPage.jsx';
+import MissionsPage from './pages/MissionsPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import legacyRoutes from './data/legacyRoutes.json';
 import useFavourites from './hooks/useFavourites.js';
 import MissionsPage from './pages/MissionsPage.jsx';
+
 
 
 function LegacyRedirect({ to }) {
@@ -35,6 +38,8 @@ function LegacyRedirect({ to }) {
           <Route path="/objects/:id" element={<ObjectDetailPage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/favourites" element={<FavouritesPage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/asteroids" element={<AsteroidsPage />} />
+          <Route path="/events" element={<EventsPage />} />
+          <Route path="/missions" element={<MissionsPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/apod" element={<ApodPage />} />
           <Route path="/space-weather" element={<SpaceWeatherPage />} />

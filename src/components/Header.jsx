@@ -13,6 +13,8 @@ const links = [
   ['/space-weather', 'Space Weather'],
   ['/missions', 'Missions'],
   ['/compare', 'Compare'],
+  ['/events', 'Events'],
+  ['/missions', 'Missions'],
   ['/about', 'About'],
 ];
 
@@ -23,7 +25,7 @@ export default function Header() {
   const menuButtonRef = useRef(null);
   const wasAuthOpen = useRef(false);
 
-  // When the modal closes, put focus back on Log in, or on Menu if the menu has closed.
+  // When the modal closes, put focus back on Log in, or on Menu if the menu has closed. (AI-assisted - see AI-USAGE.md #8)
   useEffect(() => {
     if (authOpen) {
       wasAuthOpen.current = true;

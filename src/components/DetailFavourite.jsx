@@ -1,3 +1,4 @@
+// AI-assisted - see AI-USAGE.md #8
 import { useContext } from 'react';
 import { DetailFavouriteContext } from '../context/DetailFavouriteContext.js';
 import FavouriteButton from './FavouriteButton.jsx';
