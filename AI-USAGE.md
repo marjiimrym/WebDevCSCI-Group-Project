@@ -78,3 +78,12 @@
 - **Files:** `src/lib/nasa-client.js`, `tests/nasa-client.test.mjs`
 - **Prompt:** Check our app against the M3 rubric. It asks for an AbortController that cancels stale requests; explain step by step how to add it and I'll write it.
 - **What it produced & what I changed:** NASA requests only had a 40-second timeout, so a request kept running after the user left the page or started a new Gallery search. The AI explained where the client's subscriptions end and suggested the change, which I typed: each request gets its own `AbortController`; when the last component using that data unsubscribes, the request is aborted; an aborted request is not shown as an error, while the 40 s timeout still is (`AbortSignal.any`, with a fallback for older browsers). I wrote a unit test with a fetch that only stops when aborted, and checked that it fails without the change and passes with it. Lint 0 errors, unit 42/42, browser 81/81.
+
+
+### #13 - Browser tests for the Events page
+- **Date:** 2026-11-30
+- **Member:** Nithin Ponnukumar
+- **Tool / model:** Claude (Claude Code), via a teammate
+- **Files:** tests/browser/events.spec.js
+- **Prompt:** Write Playwright tests for the Events page's filters, month navigation, search and day selection.
+- **What it produced & what I changed:** Two browser tests: the type filter and month are kept in the URL and survive a refresh, and search plus picking a calendar day narrow the list. I ran them locally (2 passed) and checked each assertion against the page.
