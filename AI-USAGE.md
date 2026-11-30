@@ -49,3 +49,12 @@
   - **About and footer (#75, PR #76):** the About page listed two NASA APIs we don't use (Mars Rover Photos, Earth Imagery) and still called the React app "Next". It now lists the four APIs we call with the page that uses each, plus the three Missions sources, and marks React as "Now". Events and Missions were added to the footer in the header's order. The AI suggested the wording; I checked each claim against the app.
 
   I checked each fix by keyboard in Chrome and re-ran Lighthouse/axe; lint 0 errors, unit 36/36, browser tests pass.
+
+  
+### #10 - Cancel stale NASA requests with AbortController
+- **Date:** 2026-11-30
+- **Member:** Gamze Esen Erdemir
+- **Tool / model:** Claude (Claude Code)
+- **Files:** `src/lib/nasa-client.js`, `tests/nasa-client.test.mjs`
+- **Prompt:** Check our app against the M3 rubric. It asks for an AbortController that cancels stale requests; explain step by step how to add it and I'll write it.
+- **What it produced & what I changed:** NASA requests only had a 40-second timeout, so a request kept running after the user left the page or started a new Gallery search. The AI explained where the client's subscriptions end and suggested the change, which I typed: each request gets its own `AbortController`; when the last component using that data unsubscribes, the request is aborted; an aborted request is not shown as an error, while the 40 s timeout still is (`AbortSignal.any`). I wrote a unit test with a fetch that only stops when aborted, and checked that it fails without the change and passes with it. Lint 0 errors, unit 42/42, browser 81/81.
