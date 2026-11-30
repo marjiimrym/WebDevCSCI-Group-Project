@@ -21,6 +21,7 @@ function writeCachedMissionFeed(kind, payload) {
   try {
     globalThis.localStorage?.setItem(`${STORAGE_PREFIX}${kind}`, JSON.stringify(payload));
   } catch {
+    // Storage is full or blocked – skip caching, the page still works.
   }
 }
 
