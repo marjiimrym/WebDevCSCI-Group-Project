@@ -1,15 +1,28 @@
+import { useState } from 'react'; 
 import { Link } from 'react-router-dom';
 import objects from '../../data/objects.json';
+import AuthModal from '../components/AuthModal.jsx'; 
 import ObjectCard from '../components/ObjectCard.jsx';
 import HeroBackdrop from '../components/ui/HeroBackdrop.jsx';
+import { useAuth } from '../context/AuthContext.jsx';
 
-// Near, mid and far: the same three the home page features.
 const suggestedIds = ['moon', 'mars', 'galaxy'];
 
-export default function FavouritesPage({ favouriteIds, onToggleFavourite }) {
+export default function FavouritesPage({ favouriteIds, onToggleFavourite, syncError = '' }) {
+  const { user } = useAuth();
+  const [authMode, setAuthMode] = useState(null);
   const favouriteObjects = objects.filter((object) => favouriteIds.includes(object.id));
   const suggestions = objects.filter((object) => suggestedIds.includes(object.id));
   const count = favouriteObjects.length;
+
+  //for switching description
+  const statusText = user
+  ? count
+    ? `${count} saved ${count === 1 ? 'object' : 'objects'}, synced to ${user.email}.`
+    : `Objects you save with the heart button are saved to ${user.email}.`
+  : count
+    ? `${count} saved ${count === 1 ? 'object' : 'objects'}, kept on this device.`
+    : 'Objects you save with the heart button stay here, on this device.';
 
   return (
     <main id="main" tabIndex={-1}>
@@ -18,11 +31,19 @@ export default function FavouritesPage({ favouriteIds, onToggleFavourite }) {
         <div className="container">
           <p className="eyebrow">Your shelf</p>
           <h1 id="page-title" className="page-hero__title">Favourites</h1>
-          <p className="lede page-hero__lede">
-            {count
-              ? `${count} saved ${count === 1 ? 'object' : 'objects'}, kept on this device.`
-              : 'Objects you save with the heart button stay here, on this device.'}
-          </p>
+          <p className="lede page-hero__lede"> {statusText}</p>
+
+          {!user && (
+            <div className="hero__actions">
+              <button type="button" className="btn btn--primary btn--sm" onClick={() => setAuthMode('signup')}>
+                Create an account to sync
+              </button>
+              <button type="button" className="btn btn--ghost btn--sm" onClick={() => setAuthMode('login')}>
+                Log in
+              </button>
+            </div>
+          )}
+          {syncError && <p className="auth-error" role="alert">{syncError}</p>}
         </div>
       </section>
 
@@ -54,6 +75,8 @@ export default function FavouritesPage({ favouriteIds, onToggleFavourite }) {
           )}
         </div>
       </section>
+      {/* this is added so that the modal renders when opened*/}
+      {authMode && <AuthModal initialMode={authMode} onClose={() => setAuthMode(null)} />}
     </main>
   );
 }

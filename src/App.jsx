@@ -26,7 +26,7 @@ function LegacyRedirect({ to }) {
   return <Navigate to={`${to}${search}${hash}`} replace />;
 }
 
-  function AppRoutes({ favouriteIds, onToggleFavourite }) {
+  function AppRoutes({ favouriteIds, onToggleFavourite, syncError }) {
     const location = useLocation();
 
     return (
@@ -35,7 +35,7 @@ function LegacyRedirect({ to }) {
           <Route path="/" element={<HomePage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/explore" element={<ExplorePage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/objects/:id" element={<ObjectDetailPage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
-          <Route path="/favourites" element={<FavouritesPage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
+          <Route path="/favourites" element={<FavouritesPage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} syncError={syncError} />} />
           <Route path="/asteroids" element={<AsteroidsPage />} />
           <Route path="/events" element={<EventsPage />} />
           <Route path="/missions" element={<MissionsPage />} />
@@ -54,7 +54,7 @@ function LegacyRedirect({ to }) {
   }
 
 export default function App() {
-  const { favouriteIds, toggleFavourite } = useFavourites();
+  const { favouriteIds, toggleFavourite, syncError} = useFavourites();
 
 
   /*
@@ -88,7 +88,7 @@ export default function App() {
       <Header />
       <Suspense fallback={<main id="main" className="section" tabIndex={-1}><p className="container" role="status">Loading object…</p></main>}>
         <RouteEffects />
-        <AppRoutes favouriteIds={favouriteIds} onToggleFavourite={toggleFavourite} />
+        <AppRoutes favouriteIds={favouriteIds} onToggleFavourite={toggleFavourite} syncError = {syncError} />
       </Suspense>
       <Footer />
     </BrowserRouter>

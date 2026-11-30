@@ -14,15 +14,23 @@ function friendlyError(code) {
       return 'Password must be at least 6 characters.';
     case 'auth/invalid-email':
       return 'Please enter a valid email address.';
+    case 'auth/operation-not-allowed':
+    case 'auth/configuration-not-found':
+      return 'Email/password sign-in is not enabled in Firebase Authentication yet.';
+    case 'auth/too-many-requests':
+      return 'Too many attempts. Please wait a moment and try again.';
+    case 'auth/network-request-failed':
+      return 'Network error. Check your connection and try again.'; 
     default:
-      return 'Something went wrong. Please try again.';
+      return code ? `Something went wrong (${code}). Please try again.` : 'Something went wrong. Please try again.';
   }
 }
-export default function AuthModal({ onClose }) {
+export default function AuthModal({ initialMode = 'login', onClose }) {
   const { login, signup } = useAuth();
-  const [mode, setMode] = useState('login'); 
+  const [mode, setMode] = useState(initialMode); 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -42,6 +50,11 @@ export default function AuthModal({ onClose }) {
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+    //to enture passwords match before firebase on signup
+    if (mode === 'signup' && password !== confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
     setBusy(true);
     try {
       if (mode === 'login') await login(email, password);
@@ -57,6 +70,7 @@ export default function AuthModal({ onClose }) {
 
   function switchMode() {
     setMode(mode === 'login' ? 'signup' : 'login');
+    setConfirmPassword('');
     setError('');
   }
 
@@ -88,7 +102,6 @@ export default function AuthModal({ onClose }) {
             onChange={(e) => setEmail(e.target.value)}
           />
         </label>
-
         <label className="auth-field" htmlFor="auth-password">
           Password
           <input
@@ -102,6 +115,22 @@ export default function AuthModal({ onClose }) {
             onChange={(e) => setPassword(e.target.value)}
           />
         </label>
+
+        {mode === 'signup' && (
+          <label className="auth-field" htmlFor="auth-confirm-password">
+            Confirm password
+            <input
+              id="auth-confirm-password"
+              className="input"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={6}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+            />
+          </label>
+        )}
 
         {error && <p className="auth-error" role="alert">{error}</p>}
 
