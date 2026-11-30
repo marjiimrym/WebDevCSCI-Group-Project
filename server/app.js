@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #5.
+// AI-assisted - see AI-USAGE.md #5 and #10.
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';

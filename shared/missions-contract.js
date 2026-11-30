@@ -1,3 +1,5 @@
+//see AI-USAGE.md #10
+
 export const MISSION_ENDPOINTS = {
   iss: 'https://api.wheretheiss.at/v1/satellites/25544',
   launches: 'https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=12',

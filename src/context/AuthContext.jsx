@@ -1,3 +1,4 @@
+//see AI-USAGE.md #11
 import {createContext, useContext, useEffect, useState} from 'react'
 import{
     onAuthStateChanged,
