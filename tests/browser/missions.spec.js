@@ -1,3 +1,4 @@
+// AI-assisted - see AI-USAGE.md #14.
 import { test, expect } from '@playwright/test';
 import { mockNasa } from './nasa-mocks.js';
 
@@ -18,6 +19,13 @@ test('missions page renders ISS Live Tracker, Launches, and Space News tabs clea
   await expect(page.getByText('27,538 km/h')).toBeVisible();
   await expect(page.getByText('Eclipsed')).toBeVisible();
   await expect(page.getByText('4,572 km')).toBeVisible();
+  await expect(page.locator('.iss-status')).toBeVisible();
+  await expect(page.getByText(/Last update \(UTC\):/)).toBeVisible();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  const mapWidth = await page.locator('.iss-map-svg').evaluate((svg) => Number(svg.getAttribute('viewBox').split(' ')[2]));
+  expect(mapWidth).toBeLessThan(1000);
+  await page.getByRole('button', { name: 'Follow ISS: Off' }).click();
+  await expect(page.getByRole('button', { name: 'Follow ISS: On' })).toHaveAttribute('aria-pressed', 'true');
 
   //second tab is responsible for the lauches 
   await page.getByRole('tab', { name: 'Launches' }).click();

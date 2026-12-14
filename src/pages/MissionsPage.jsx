@@ -1,4 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+// AI-assisted - see AI-USAGE.md #14.
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
+import landMapUrl from '../assets/maps/natural-earth-world.svg';
+import { appendUniqueSample, buildTrackSegments, projectToMap } from '../lib/iss-tracking.js';
 import { useSearchParams } from 'react-router-dom';
 import { fetchMissionFeed, readCachedMissionFeed } from '../lib/missions-client.js';
 import earthHorizonImg from '../../assets/images/earth.png';
@@ -41,43 +45,22 @@ function formatNewsDate(iso) {
   return date.toLocaleDateString('US', { timeZone: 'UTC' });
 }
 
-function projectToMap(lat, lon) {
-  const x = ((lon + 180) / 360) * 1000;
-  const y = ((90 - lat) / 180) * 500;
-  return {
-    x: Math.max(12, Math.min(988, x)),
-    y: Math.max(12, Math.min(488, y)),
-  };
-}
-
-function buildTrackSegments(points) {
-  if (points.length < 2) return [];
-  const segments = [[]];
-  for (let i = 0; i < points.length; i += 1) {
-    const pt = projectToMap(points[i].latitude, points[i].longitude);
-    const currentSeg = segments[segments.length - 1];
-    if (currentSeg.length > 0) {
-      const prev = currentSeg[currentSeg.length - 1];
-      if (Math.abs(pt.x - prev.x) > 400) {
-        segments.push([pt]);
-        continue;
-      }
-    }
-    currentSeg.push(pt);
-  }
-  return segments.filter((seg) => seg.length > 1);
-}
-
-function IssWorldMap({ iss, trail }) {
+function IssWorldMap({ iss, trail, zoom, follow }) {
   const hasPosition = iss && Number.isFinite(iss.latitude) && Number.isFinite(iss.longitude);
   const pos = hasPosition ? projectToMap(iss.latitude, iss.longitude) : { x: 500, y: 250 };
   const trackSegments = buildTrackSegments(trail);
+  const previous = trail.length > 1 ? projectToMap(trail.at(-2).latitude, trail.at(-2).longitude) : null;
+  const crossesDateLine = previous && Math.abs(pos.x - previous.x) > 400;
+  const viewWidth = 1000 / zoom;
+  const viewHeight = 500 / zoom;
+  const viewX = follow && hasPosition ? Math.max(0, Math.min(1000 - viewWidth, pos.x - viewWidth / 2)) : (1000 - viewWidth) / 2;
+  const viewY = follow && hasPosition ? Math.max(0, Math.min(500 - viewHeight, pos.y - viewHeight / 2)) : (500 - viewHeight) / 2;
 
   return (
     <div className="iss-map-frame">
       <svg
         className="iss-map-svg"
-        viewBox="0 0 1000 500"
+        viewBox={`${viewX} ${viewY} ${viewWidth} ${viewHeight}`}
         role="img"
         aria-label={
           hasPosition
@@ -99,20 +82,7 @@ function IssWorldMap({ iss, trail }) {
         <line x1="0" y1="250" x2="1000" y2="250" stroke="rgba(148, 163, 184, 0.22)" strokeWidth="1" />
         <line x1="500" y1="0" x2="500" y2="500" stroke="rgba(148, 163, 184, 0.18)" strokeWidth="1" />
 
-        <g fill="#152238" stroke="#263b5e" strokeWidth="1.25" strokeLinejoin="round">
-          <polygon points="75,92 150,72 225,75 268,95 282,126 246,162 214,178 214,205 245,228 228,236 184,198 158,175 112,150 86,120" />
-          <polygon points="315,52 368,48 394,70 364,98 326,90" />
-          <polygon points="244,242 292,248 338,286 355,332 325,382 296,422 276,440 264,398 256,342 238,288" />
-          <polygon points="445,142 465,112 505,82 565,70 660,72 785,84 895,104 912,135 872,162 848,195 812,216 785,244 745,260 704,242 666,272 624,232 586,240 546,210 492,202 454,185" />
-          <polygon points="450,118 466,110 470,126 452,132" />
-          <polygon points="445,212 512,206 558,224 592,268 576,322 548,376 516,404 490,382 478,325 446,286 432,248" />
-          <polygon points="592,344 606,336 604,370 590,374" />
-          <polygon points="738,274 790,278 812,296 764,302 732,292" />
-          <polygon points="870,142 886,136 894,162 874,168" />
-          <polygon points="782,326 838,316 882,340 878,386 842,402 790,394 768,360" />
-          <polygon points="908,392 924,380 928,408 912,418" />
-          <polygon points="0,468 250,458 520,464 780,456 1000,466 1000,500 0,500" />
-        </g>
+        <image className="iss-map-land" href={landMapUrl} x="0" y="0" width="1000" height="500" preserveAspectRatio="none" />
 
         {trackSegments.map((seg, idx) => (
           <polyline
@@ -126,7 +96,7 @@ function IssWorldMap({ iss, trail }) {
         ))}
 
         {hasPosition && (
-          <g transform={`translate(${pos.x}, ${pos.y})`}>
+          <motion.g initial={false} animate={{ x: pos.x, y: pos.y }} transition={{ duration: crossesDateLine ? 0 : 0.75, ease: 'easeOut' }}>
             <circle r="22" fill="rgba(34, 211, 238, 0.12)" />
             <circle
               className="iss-pulse-ring"
@@ -144,7 +114,7 @@ function IssWorldMap({ iss, trail }) {
               <rect x="-9" y="2" width="3" height="6" rx="0.6" />
               <rect x="6" y="2" width="3" height="6" rx="0.6" />
             </g>
-          </g>
+          </motion.g>
         )}
       </svg>
     </div>
@@ -152,7 +122,10 @@ function IssWorldMap({ iss, trail }) {
 }
 
 function IssPanel() {
+  const requestInFlight = useRef(false);
   const [autoPoll, setAutoPoll] = useState(true);
+  const [zoom, setZoom] = useState(1);
+  const [follow, setFollow] = useState(false);
   const [state, setState] = useState(() => {
     const cached = readCachedMissionFeed('iss');
     return {
@@ -165,12 +138,14 @@ function IssPanel() {
   const [trail, setTrail] = useState([]);
 
   const loadIss = useCallback(async () => {
+    if (requestInFlight.current) return;
+    requestInFlight.current = true;
     setState((prev) => ({ ...prev, loading: true, error: null }));
     try {
       const result = await fetchMissionFeed('iss');
       setState({ data: result.data, meta: result.meta, loading: false, error: null });
       if (result.data && Number.isFinite(result.data.latitude) && Number.isFinite(result.data.longitude)) {
-        setTrail((prev) => [...prev.slice(-29), result.data]);
+        setTrail((prev) => appendUniqueSample(prev, result.data));
       }
     } catch (error) {
       setState((prev) => ({
@@ -178,6 +153,8 @@ function IssPanel() {
         loading: false,
         error: error.message || 'Unable to load ISS telemetry.',
       }));
+    } finally {
+      requestInFlight.current = false;
     }
   }, []);
 
@@ -196,6 +173,11 @@ function IssPanel() {
   }, [autoPoll, loadIss]);
 
   const iss = state.data;
+  const sampleAge = Number.isFinite(iss?.timestamp) ? Date.now() / 1000 - iss.timestamp : Infinity;
+  const telemetryStatus = !autoPoll ? 'PAUSED' : (state.error || state.meta?.stale || sampleAge < 0 || sampleAge > 30 ? 'STALE' : 'LIVE');
+  const updatedAt = Number.isFinite(iss?.timestamp)
+    ? new Date(iss.timestamp * 1000).toLocaleString('en-CA', { timeZone: 'UTC', dateStyle: 'medium', timeStyle: 'medium', hour12: false })
+    : 'Unavailable';
 
   return (
     <div id="panel-iss" role="tabpanel" aria-labelledby="tab-iss" className="missions-panel">
@@ -206,6 +188,9 @@ function IssPanel() {
           <span>Where the ISS at? Live Telemetry</span>
         </div>
         <div className="iss-toolbar__actions">
+          <span className={`iss-status iss-status--${telemetryStatus.toLowerCase()}`} role="status">
+            <span aria-hidden="true" />{telemetryStatus}
+          </span>
           <button
             type="button"
             className="missions-btn missions-btn--poll"
@@ -240,7 +225,14 @@ function IssPanel() {
 
       <div className="iss-grid">
         <section className="iss-card iss-map-card" aria-label="Live orbital map">
-          <IssWorldMap iss={iss} trail={trail} />
+          <div className="iss-map-controls" aria-label="Map controls">
+            <button type="button" className="missions-btn" aria-label="Zoom in" onClick={() => setZoom((value) => Math.min(4, value + 0.5))} disabled={zoom >= 4}>+</button>
+            <button type="button" className="missions-btn" aria-label="Zoom out" onClick={() => setZoom((value) => Math.max(1, value - 0.5))} disabled={zoom <= 1}>−</button>
+            <button type="button" className="missions-btn" onClick={() => { setZoom(1); setFollow(false); }}>Reset map</button>
+            <button type="button" className="missions-btn" aria-pressed={follow} onClick={() => setFollow((value) => !value)}>Follow ISS: {follow ? 'On' : 'Off'}</button>
+          </div>
+          <IssWorldMap iss={iss} trail={trail} zoom={zoom} follow={follow} />
+          <p className="iss-map-caption">Recent ground track · {trail.length} received position samples · no predicted path<br />Map data: Natural Earth 1:110m via Menelabs VectorAtlas, CC BY 4.0</p>
         </section>
 
         <section className="iss-card iss-telemetry-card" aria-labelledby="iss-telemetry-heading">
@@ -248,6 +240,7 @@ function IssPanel() {
             <h2 id="iss-telemetry-heading" className="iss-telemetry-card__title">
               Orbital Telemetry
             </h2>
+            <p className="iss-updated">Last update (UTC): <time dateTime={Number.isFinite(iss?.timestamp) ? new Date(iss.timestamp * 1000).toISOString() : undefined}>{updatedAt}</time></p>
             <dl className="iss-metrics">
               <div className="iss-metric">
                 <dt>Latitude</dt>
@@ -263,19 +256,19 @@ function IssPanel() {
               </div>
               <div className="iss-metric">
                 <dt>Altitude</dt>
-                <dd>{iss ? `${iss.altitudeKm.toFixed(2)} km` : '—'}</dd>
+                <dd>{Number.isFinite(iss?.altitudeKm) ? `${iss.altitudeKm.toFixed(2)} km` : '—'}</dd>
               </div>
               <div className="iss-metric">
                 <dt>Velocity</dt>
-                <dd>{iss ? `${numFmt.format(Math.round(iss.velocityKph))} km/h` : '—'}</dd>
+                <dd>{Number.isFinite(iss?.velocityKph) ? `${numFmt.format(Math.round(iss.velocityKph))} km/h` : '—'}</dd>
               </div>
               <div className="iss-metric">
                 <dt>Illumination</dt>
-                <dd>{iss ? formatVisibility(iss.visibility) : '—'}</dd>
+                <dd>{iss?.visibility ? formatVisibility(iss.visibility) : '—'}</dd>
               </div>
               <div className="iss-metric">
                 <dt>Horizon Footprint</dt>
-                <dd>{iss ? `${numFmt.format(Math.round(iss.footprintKm))} km` : '—'}</dd>
+                <dd>{Number.isFinite(iss?.footprintKm) ? `${numFmt.format(Math.round(iss.footprintKm))} km` : '—'}</dd>
               </div>
             </dl>
           </div>

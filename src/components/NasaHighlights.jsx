@@ -1,6 +1,8 @@
 // AI-assisted - see AI-USAGE.md #5.
 import useNasa from '../hooks/useNasa.js';
+import { motion, useReducedMotion } from 'motion/react';
 import DataStatus from './DataStatus.jsx';
+import AnimatedList from './motion/AnimatedList.jsx';
 import fallbackImage from '../../assets/images/openpage.jpg';
 
 function ResilientImage({ src, alt, ...props }) {
@@ -22,10 +24,21 @@ const stripLabel = (text, label) => text.replace(new RegExp(`^(\\s*${label}:\\s*
 const formatDay = (date) => new Date(`${date}T12:00:00`).toLocaleDateString('en-CA', { dateStyle: 'long' });
 
 function DailyFeature({ data }) {
+  const reduce = useReducedMotion();
   const isImage = data.mediaType === 'image' && data.imageUrl;
   return (
-    <article className="daily-feature">
-      <div className="daily-feature__media">
+    <motion.article
+      className="daily-feature"
+      initial={reduce ? false : { opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduce ? 0 : 0.56, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <motion.div
+        className="daily-feature__media"
+        initial={reduce ? false : { opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: reduce ? 0 : 0.68, delay: reduce ? 0 : 0.08, ease: 'easeOut' }}
+      >
         {isImage ? (
           <ResilientImage className="daily-feature__image" src={data.imageUrl} alt={data.alt} loading="lazy" width="800" height="600" />
         ) : (
@@ -34,8 +47,13 @@ function DailyFeature({ data }) {
             Watch today’s video on NASA
           </a>
         )}
-      </div>
-      <div className="daily-feature__body">
+      </motion.div>
+      <motion.div
+        className="daily-feature__body"
+        initial={reduce ? false : { opacity: 0, x: 20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : 0.2, ease: 'easeOut' }}
+      >
         <p className="daily-feature__meta">
           <time dateTime={data.date}>{formatDay(data.date)}</time>
           <span aria-hidden="true">·</span>
@@ -45,13 +63,13 @@ function DailyFeature({ data }) {
         <p className="daily-feature__explanation">{stripLabel(data.explanation, 'Explanation')}</p>
         {data.credit && <p className="daily-feature__credit">Credit: {stripLabel(data.credit, 'Credit')}</p>}
         <a className="text-link" href={data.pageUrl} rel="external">Read the full entry on NASA <span className="arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </article>
+      </motion.div>
+    </motion.article>
   );
 }
 
 function FlareList({ weather, limit }) {
-  return weather.data.length ? <ul className="weather-list" role="list">
+  return weather.data.length ? <AnimatedList as="ul" className="weather-list" role="list" limit={4}>
     {weather.data.slice(0, limit).map((event) => {
       const flareClass = event.classType || 'Unclassified';
       return <li key={event.id} className="flare" data-class={flareClass[0]}>
@@ -61,7 +79,7 @@ function FlareList({ weather, limit }) {
         <span className="flare__region">Region {event.sourceLocation || 'unavailable'}</span>
       </li>;
     })}
-  </ul> : <p className="nasa-empty">{weather.loading ? 'Loading space weather…' : weather.meta.source === 'nasa' ? 'No solar flares reported in this period.' : 'Space weather observations are currently unavailable.'}</p>;
+  </AnimatedList> : <p className="nasa-empty">{weather.loading ? 'Loading space weather…' : weather.meta.source === 'nasa' ? 'No solar flares reported in this period.' : 'Space weather observations are currently unavailable.'}</p>;
 }
 
 export default function NasaHighlights() {

@@ -508,6 +508,33 @@
   text-underline-offset: 3px;
 }
 
+.iss-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--m-border);
+  border-radius: 999px;
+  font: 600 0.72rem / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.iss-status > span { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
+.iss-status--live { color: #6ee7b7; }
+.iss-status--stale { color: #fbbf24; }
+.iss-status--paused { color: var(--m-text-muted); }
+.iss-map-controls { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0.65rem 0.75rem 0; }
+.iss-map-controls .missions-btn { min-height: 40px; }
+.iss-map-caption, .iss-updated { margin: 0.6rem 0 0; color: var(--m-text-dim); font: 0.72rem / 1.5 var(--font-mono); }
+.iss-map-caption { padding: 0 0.75rem 0.75rem; }
+.iss-map-land { opacity: 0.82; filter: invert(70%) sepia(43%) saturate(626%) hue-rotate(350deg) brightness(91%) contrast(92%); }
+.iss-updated { margin: -0.4rem 0 0.8rem; }
+
+@media (max-width: 640px) {
+  .iss-toolbar { align-items: flex-start; }
+  .iss-toolbar__actions { width: 100%; }
+  .iss-map-controls .missions-btn { flex: 1 1 auto; }
+}
+
 @media (max-width: 1040px) {
   .iss-grid { grid-template-columns: 1fr; }
   .launches-grid { grid-template-columns: 1fr; }
@@ -525,3 +552,4 @@
 @media (prefers-reduced-motion: reduce) {
   .iss-pulse-ring { animation: none; }
 }
+/* AI-assisted - see AI-USAGE.md #14. */

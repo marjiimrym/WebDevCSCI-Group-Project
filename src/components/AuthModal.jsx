@@ -1,5 +1,7 @@
+// AI-assisted - see AI-USAGE.md #14.
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import { useAuth } from '../context/AuthContext.jsx';
 
 function friendlyError(code) {
@@ -27,6 +29,7 @@ function friendlyError(code) {
 }
 export default function AuthModal({ initialMode = 'login', onClose }) {
   const { login, signup } = useAuth();
+  const reduce = useReducedMotion();
   const [mode, setMode] = useState(initialMode); 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -75,14 +78,18 @@ export default function AuthModal({ initialMode = 'login', onClose }) {
   }
 
   return createPortal(
-    <div className="auth-backdrop" onClick={onClose}>
-      <form
+    <motion.div className="auth-backdrop" onClick={onClose} initial={{ opacity: reduce ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.2 }}>
+      <motion.form
         className="auth-card"
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-title"
         onClick={(e) => e.stopPropagation()}
         onSubmit={handleSubmit}
+        initial={reduce ? { opacity: 1 } : { opacity: 0, y: 18, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 10, scale: 0.985 }}
+        transition={{ duration: reduce ? 0 : 0.24, ease: 'easeOut' }}
       >
         <p className="auth-card__eyebrow">{mode === 'login' ? 'Welcome back' : 'Join the crew'}</p>
         <h2 id="auth-title" className="auth-card__title">
@@ -148,8 +155,8 @@ export default function AuthModal({ initialMode = 'login', onClose }) {
         <button type="button" className="auth-close" onClick={onClose} aria-label="Close">
           ×
         </button>
-      </form>
-    </div>,
+      </motion.form>
+    </motion.div>,
     document.body,
   );
 }

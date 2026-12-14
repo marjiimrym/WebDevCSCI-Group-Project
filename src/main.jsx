@@ -1,6 +1,8 @@
 // AI-assisted - see AI-USAGE.md #4
+// AI-assisted - see AI-USAGE.md #14.
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { MotionConfig } from 'motion/react';
 import { AuthProvider } from './context/AuthContext.jsx';
 import App from './App.jsx';
 import '../assets/css/styles.css';
@@ -12,8 +14,10 @@ document.documentElement.classList.add('m-enter');
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AuthProvider>
-      <App />
-    </AuthProvider>
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </MotionConfig>
   </StrictMode>,
 );

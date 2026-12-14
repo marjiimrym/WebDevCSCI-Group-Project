@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import useNasa from '../hooks/useNasa.js';
 import DataStatus from './DataStatus.jsx';
+import AnimatedList from './motion/AnimatedList.jsx';
 import { ResilientImage } from './NasaHighlights.jsx';
 
 function ImageResults({ query }) {
@@ -9,7 +10,7 @@ function ImageResults({ query }) {
   return <>
     <DataStatus resource={resource} />
     <p role="status">{resource.loading ? 'Searching NASA imagery…' : `${resource.data.length} images for “${query}”`}</p>
-    <ul className="nasa-image-grid" role="list">
+    <AnimatedList className="nasa-image-grid" role="list" limit={4}>
       {resource.data.map((item) => <li key={item.id} className="nasa-image-card">
         <ResilientImage src={item.imageUrl} alt={item.title} width="480" height="320" loading="lazy" />
         <div><h3><a href={item.pageUrl} rel="external">{item.title}</a></h3>
@@ -17,7 +18,7 @@ function ImageResults({ query }) {
           {item.credit && <p className="notice">Credit: {item.credit}</p>}
         </div>
       </li>)}
-    </ul>
+    </AnimatedList>
     {!resource.loading && !resource.data.length && resource.meta.source === 'nasa' && <p>No NASA images match. Try a different search.</p>}
   </>;
 }
