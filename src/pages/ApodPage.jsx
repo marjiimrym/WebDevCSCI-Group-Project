@@ -1,3 +1,4 @@
+// AI-assisted - see AI-USAGE.md #7
 import useNasa from '../hooks/useNasa.js';
 import DataStatus from '../components/DataStatus.jsx';
 import { DailyFeature } from '../components/NasaHighlights.jsx';

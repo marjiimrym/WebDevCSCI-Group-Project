@@ -1,3 +1,4 @@
+// AI-assisted - see AI-USAGE.md #7
 import NasaImageSearch from '../components/NasaImageSearch.jsx';
 import HeroBackdrop from '../components/ui/HeroBackdrop.jsx';
 
