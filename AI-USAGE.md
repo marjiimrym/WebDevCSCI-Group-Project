@@ -175,3 +175,310 @@
   ```
 
 - **What it produced & what I changed:** Each NASA resource now has an `AbortController`. Its signal is combined with the existing 40 s timeout (`AbortSignal.any`), and it is aborted when the last component stops listening. That covers both cases: leaving the page unmounts the component, and a new search switches `useNasa` to a different resource, so React unsubscribes from the old one. A cancelled request clears the loading state without showing an error, and fetches again the next time the page subscribes. The new unit test fails on the old code and passes with the change. Claude also drafted entries #3-#7 from the Git history; where the original prompt or tool was not saved, the entry says so. **Merge note (2026-12-14):** this entry was #10 on the `dhruv` branch. PR #80 (entry #12) added the same cancellation to `main` first, so when Claude Code merged `main` into `dhruv` it kept the #12 client code and test and dropped this version. The #6/#7 marker comments and entries #3-#7 are what remain from this entry.
+
+### #16 - Navigation redesign: grouped dropdowns and compact menu
+- **Date:** 2026-12-14
+- **Member:** Dhruv Thakar
+- **Tool / model:** Claude (Claude Code, Opus 5.5)
+- **Files:** `src/components/Header.jsx`, `src/components/NavGroup.jsx`, `src/components/NavIcon.jsx`, `src/data/navigation.js`, `assets/css/styles.css`, `playwright.config.js` (comment), `tests/browser/navigation.spec.js`, `tests/browser/nav-helpers.js`, `tests/browser/migration.spec.js`, `tests/browser/nasa.spec.js`
+- **Prompt (verbatim):**
+
+  <details><summary>Full prompt</summary>
+
+  ```text
+  # MASTER PROMPT — COSMIC EXPLORER NAVIGATION REDESIGN
+
+  You are a senior frontend engineer, UI/UX designer, and design systems architect working directly inside my existing Cosmic Explorer codebase.
+
+  Your mission is to transform the existing navigation bar into a premium, modern, futuristic navigation experience while preserving the website's existing identity, functionality, architecture, and routing.
+
+  This is an implementation task, NOT a design proposal. Inspect the codebase, make the changes, run the application, and verify the implementation.
+
+  ---
+
+  ## 1. DESIGN VISION
+
+  Redesign the existing Cosmic Explorer navbar to feel like a premium space exploration platform.
+
+  The visual direction should combine:
+  - NASA-inspired space exploration aesthetics.
+  - Modern SaaS navigation design.
+  - Premium dark interfaces.
+  - Subtle glassmorphism.
+  - Minimalist typography.
+  - Sophisticated micro-interactions.
+
+  The result should feel intentional, polished, futuristic, and production-ready.
+
+  Use the provided redesigned navbar reference image as the primary visual inspiration.
+
+  IMPORTANT: Preserve the original Cosmic Explorer branding, logo, and recognizable orange accent colour. Do not blindly copy the reference image's branding or colours.
+
+  ## 2. CURRENT NAVIGATION AUDIT
+
+  The existing navbar contains these destinations:
+
+  - Explore
+  - Favourites
+  - Asteroids
+  - Gallery
+  - Daily Image
+  - Space Weather
+  - Compare
+  - Events
+  - Missions
+  - About
+  - Log in
+
+  First, inspect the existing implementation and understand what every navigation item does.
+
+  Identify:
+  - Existing routes and URLs.
+  - Authentication behaviour.
+  - Active navigation states.
+  - Existing dropdowns and interactions.
+  - Components and assets that can be reused.
+
+  Do not assume routes based on their labels.
+
+  Every existing feature must remain accessible after the redesign.
+
+  ## 3. NEW NAVIGATION ARCHITECTURE
+
+  Consolidate the navigation into a cleaner hierarchy.
+
+  Use this proposed structure:
+
+  **COSMIC EXPLORER LOGO**
+  - Keep the existing logo and wordmark.
+  - Clicking it navigates to the existing homepage.
+
+  **EXPLORE — Dropdown**
+  - Explore
+  - Asteroids
+  - Gallery
+  - Compare
+
+  **MY SPACE — Dropdown**
+  - Favourites
+
+  **DISCOVER — Dropdown**
+  - Daily Image
+  - Space Weather
+  - Events
+
+  **MISSIONS**
+  - Direct navigation.
+
+  **ABOUT**
+  - Direct navigation.
+
+  **LOG IN**
+  - Keep the existing orange CTA.
+  - Preserve existing authentication functionality.
+
+  This structure is a starting point. If the existing application architecture suggests a better grouping, make an informed design decision without removing functionality.
+
+  ## 4. VISUAL DESIGN SPECIFICATIONS
+
+  ### Navigation container
+  - Floating or elegantly positioned navbar.
+  - Deep navy/near-black background.
+  - Subtle transparency and backdrop blur.
+  - Thin, low-contrast border.
+  - Rounded corners between 14px and 20px.
+  - Restrained shadow and ambient glow.
+  - Comfortable horizontal padding.
+  - Consistent vertical alignment.
+
+  ### Typography
+  - Use the existing font if it suits the design.
+  - Otherwise choose a clean modern sans-serif.
+  - Maintain readable font sizes.
+  - Use medium font weights for navigation labels.
+  - Avoid excessive letter spacing.
+
+  ### Navigation items
+  - Comfortable spacing between items.
+  - Subtle background highlight on hover.
+  - Clearly distinguish active navigation.
+  - Smooth colour and background transitions.
+  - Use consistent icons where appropriate.
+  - Avoid unnecessary decorative elements.
+
+  ### Dropdown menus
+  Design dropdowns to feel like a natural extension of the navbar.
+
+  Requirements:
+  - Dark elevated surfaces.
+  - Subtle borders and shadows.
+  - Clean spacing between items.
+  - Small icons where appropriate.
+  - Clear labels and optional short descriptions.
+  - Smooth entrance and exit animations.
+  - Clear hover and active states.
+
+  Avoid oversized dropdowns or unnecessarily complicated mega menus.
+
+  ### Login CTA
+  - Preserve the original orange colour.
+  - Rounded pill or subtly rounded rectangle.
+  - Clear visual hierarchy.
+  - Refined hover and active feedback.
+  - Preserve the existing login action.
+
+  ## 5. INTERACTIONS AND ANIMATIONS
+
+  Implement polished interactions:
+
+  - Smooth dropdown opening and closing.
+  - Subtle hover transitions.
+  - Active-page indicators.
+  - Click-outside dropdown dismissal.
+  - Escape key dismissal.
+  - Keyboard-accessible navigation.
+  - Proper focus indicators.
+  - Smooth mobile menu transitions.
+  - Respect prefers-reduced-motion.
+
+  Animations should be subtle and performant.
+
+  Avoid excessive bouncing, glowing, scaling, or distracting effects.
+
+  ## 6. RESPONSIVE DESIGN
+
+  The navbar must work properly across desktop, tablet, and mobile.
+
+  **Desktop**
+  - Single-line navigation.
+  - Logo on the left.
+  - Grouped navigation in the centre.
+  - Login CTA on the right.
+  - Consistent spacing.
+
+  **Tablet**
+  - Adjust navigation spacing.
+  - Prevent wrapping and overlapping.
+  - Transition to a compact navigation layout when necessary.
+
+  **Mobile**
+  - Compact navbar.
+  - Existing logo remains visible.
+  - Hamburger menu on the right.
+  - Clean slide-out or full-screen navigation panel.
+  - Dropdown groups become expandable sections.
+  - Large enough touch targets.
+  - Login remains easy to access.
+  - Prevent horizontal overflow.
+
+  Do not simply shrink the desktop navbar to fit mobile.
+
+  ## 7. ENGINEERING REQUIREMENTS
+
+  Before implementing anything:
+
+  1. Inspect the repository structure.
+  2. Locate the navbar and related components.
+  3. Identify the frontend framework and styling conventions.
+  4. Inspect routing and authentication integrations.
+  5. Understand the existing responsive breakpoints.
+  6. Identify reusable components and installed icon libraries.
+
+  Implementation rules:
+
+  - Work within the existing architecture.
+  - Reuse existing dependencies wherever possible.
+  - Do not introduce unnecessary packages.
+  - Avoid duplicated components.
+  - Keep the code modular and maintainable.
+  - Use semantic HTML.
+  - Ensure accessible labels and keyboard interactions.
+  - Preserve existing routes and authentication.
+  - Avoid breaking unrelated pages.
+  - Follow existing naming conventions.
+  - Do not replace the entire application to redesign one component.
+
+  If a design decision requires changing multiple components, make the changes consistently.
+
+  ## 8. PERFORMANCE AND QUALITY
+
+  Ensure:
+  - No unnecessary re-renders.
+  - No layout shifts during navbar interactions.
+  - No unnecessary animation libraries.
+  - Efficient CSS transitions.
+  - No console errors.
+  - No broken navigation links.
+  - No inaccessible interactive elements.
+  - No mobile horizontal overflow.
+
+  Maintain good Lighthouse accessibility and performance practices.
+
+  ## 9. TESTING AND VERIFICATION
+
+  After implementation, run the project using its existing development commands.
+
+  Verify:
+
+  - Every original navigation destination still works.
+  - Dropdowns open and close correctly.
+  - Active route highlighting works.
+  - Login functionality is unchanged.
+  - Click-outside behaviour works.
+  - Escape key behaviour works.
+  - Keyboard navigation works.
+  - Mobile menu opens and closes.
+  - Responsive layout works at different viewport sizes.
+  - No broken imports or build errors.
+  - No console errors introduced by the changes.
+
+  Fix any issues you discover before finishing.
+
+  ## 10. DESIGN QUALITY BAR
+
+  The finished product should look like a professionally designed, production-ready space exploration platform.
+
+  Prioritize:
+
+  1. Simplicity over clutter.
+  2. Clear navigation hierarchy.
+  3. Strong visual consistency.
+  4. Premium dark aesthetics.
+  5. Subtle, meaningful interactions.
+  6. Excellent responsive behaviour.
+  7. Preservation of existing functionality.
+
+  Do not overdesign the navbar.
+
+  Do not add unnecessary gradients, icons, borders, animations, or visual effects just to make it look futuristic.
+
+  Every design element must have a purpose.
+
+  ## 11. EXECUTION INSTRUCTIONS
+
+  Work autonomously.
+
+  Do not stop after inspecting the codebase or presenting a plan.
+
+  Do not ask for approval for ordinary design decisions.
+
+  Implement the complete redesign directly in the existing repository.
+
+  If you encounter an issue, investigate and resolve it using the existing architecture rather than working around it with a temporary solution.
+
+  Once complete, provide a concise implementation report containing:
+
+  - Files modified.
+  - Design changes implemented.
+  - Navigation structure.
+  - Responsive behaviour.
+  - Functionality preserved.
+  - Tests and build commands executed.
+  - Any remaining issues or limitations.
+
+  **FINAL OBJECTIVE: Transform Cosmic Explorer's crowded navigation bar into a clean, intuitive, premium space-exploration navigation experience without compromising any existing functionality.**
+  ```
+
+  </details>
+
+- **What it produced & what I changed:** The ten flat links became three dropdowns (Explore, My Space, Discover) plus Missions and About, in a floating bar. Routes, the login dialog and the Firebase calls are unchanged. The groups live in `src/data/navigation.js`; the same markup is a dropdown on wide screens and an expandable section in the menu at 960px and below (it was 1360px). Dropdowns close on an outside click, Escape, or when focus leaves. The signed-in email moved from the bar into My Space, so it now also shows on phones. Heroes run up behind the floating bar, and the home hero grows with its text instead of clipping it on small phones. It also fixed focus returning to the page after the login dialog closes, which had stopped working when the dialog got an exit animation (#14). No packages were added. Checks: lint 0 errors, unit 44/44, browser 92/92 (9 new).

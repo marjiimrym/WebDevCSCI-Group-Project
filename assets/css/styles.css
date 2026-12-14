@@ -75,7 +75,8 @@
     --container: 78rem;
     --gutter: clamp(1.25rem, 4vw, 3rem);
     --section-y: clamp(5rem, 3rem + 7vw, 9rem);
-    --header-h: 4.5rem;
+    --header-h: 5rem; /* floating bar (3.75rem) plus the space around it */
+    --nav-gutter: clamp(0.75rem, 2.5vw, 2rem);
     --radius-sm: 8px;
     --radius: 14px;
     --radius-lg: 22px;
@@ -641,34 +642,48 @@ strong {
    6. NAVIGATION
    ========================================================================= */
 
+/* AI-assisted - see AI-USAGE.md #16.
+   A floating bar. The header strip around it is transparent and ignores the
+   pointer, so the page scrolls and stays clickable behind it. */
 .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    border-bottom: 1px solid var(--hairline);
-    background: rgba(8, 9, 20, 0.72);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    backdrop-filter: blur(16px) saturate(140%);
+    height: var(--header-h);
+    padding: 0.75rem var(--nav-gutter) 0;
+    pointer-events: none;
+}
+
+.site-header__bar {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    column-gap: 1rem;
+    max-width: calc(var(--container) + 2rem);
+    height: 3.75rem;
+    margin-inline: auto;
+    padding: 0 0.625rem 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(13, 16, 32, 0.82);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    pointer-events: auto;
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .site-header {
-        background: rgba(8, 9, 20, 0.96);
+    .site-header__bar {
+        background: rgba(13, 16, 32, 0.97);
     }
-}
-
-.site-header__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 2rem;
-    min-height: var(--header-h);
 }
 
 /* Logo: CSS sun with an orbiting body + wordmark */
 .brand {
     display: inline-flex;
     align-items: center;
+    justify-self: start;
     gap: 0.75rem;
     min-height: 2.75rem;
     color: var(--text-primary);
@@ -676,6 +691,10 @@ strong {
     letter-spacing: 0.24em;
     text-transform: uppercase;
     text-decoration: none;
+}
+
+.site-header .brand {
+    white-space: nowrap;
 }
 
 .brand__mark {
@@ -713,125 +732,258 @@ strong {
     border-color: rgba(255, 255, 255, 0.45);
 }
 
+/* The nav and its menu pass the bar's last two columns through, which keeps the
+   links centred in the bar whatever the width of the logo and the auth button. */
+.site-nav,
+.site-nav__menu {
+    display: grid;
+    grid-column: 2 / -1;
+    grid-template-columns: auto 1fr; /* without subgrid */
+    grid-template-columns: subgrid;
+    align-items: center;
+}
+
+.site-nav__menu {
+    grid-column: 1 / -1;
+}
+
 .site-nav__list {
     display: flex;
     align-items: center;
     gap: 0.25rem;
 }
 
+.site-nav__group {
+    position: relative;
+}
+
+/* Top level: direct links and dropdown buttons look the same */
 .site-nav__link {
     position: relative;
     display: inline-flex;
     align-items: center;
+    gap: 0.25rem;
     min-height: 2.75rem;
-    padding: 0 1rem;
+    padding: 0 0.95rem;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
     color: var(--text-secondary);
-    font-size: var(--fs-sm);
-    font-weight: 500;
+    font: 500 var(--fs-sm) / 1 var(--font-body);
     text-decoration: none;
-    transition: color var(--dur) var(--ease);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
 }
 
-.site-nav__link::after {
+.site-nav__link:hover,
+.site-nav__group.is-open .site-nav__link {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
+}
+
+.site-nav__link.is-active {
+    color: var(--text-primary);
+}
+
+/* You are here: a small body in the logo's orange, the same on every screen size */
+.site-nav__link.is-active::after {
     content: "";
     position: absolute;
-    right: 1rem;
-    bottom: 0.45rem;
-    left: 1rem;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.5;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+    bottom: 0.3rem;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: var(--accent);
 }
 
-.site-nav__link:hover {
+.site-nav__chevron {
+    width: 1rem;
+    height: 1rem;
+    margin-right: -0.25rem;
+    opacity: 0.7;
+    transition: transform var(--dur-fast) var(--ease);
+}
+
+.site-nav__group.is-open .site-nav__chevron {
+    transform: rotate(180deg);
+}
+
+/* Dropdown. `visibility` keeps closed links out of the Tab order and the
+   accessibility tree. It waits for the closing transition, but switches at once
+   when opening, so Enter followed quickly by Tab lands on the first link. */
+.site-nav__panel {
+    position: absolute;
+    top: calc(100% + 1rem);
+    left: 0;
+    width: 19.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg-surface);
+    box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition:
+        opacity var(--dur-fast) var(--ease),
+        transform var(--dur-fast) var(--ease),
+        visibility var(--dur-fast);
+}
+
+.site-nav__group.is-open .site-nav__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-duration: var(--dur-fast), var(--dur-fast), 0s;
+}
+
+.site-nav__item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    color: var(--text-primary);
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease);
+}
+
+.site-nav__item:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.site-nav__item:focus-visible {
+    outline-offset: -2px;
+    border-radius: 10px;
+}
+
+.site-nav__item-icon {
+    flex: none;
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--text-secondary);
+    transition: color var(--dur-fast) var(--ease);
+}
+
+.site-nav__item:hover .site-nav__item-icon {
     color: var(--text-primary);
 }
 
-.site-nav__link:hover::after {
-    transform: scaleX(1);
+.site-nav__item.is-active {
+    background: var(--accent-soft);
 }
 
-/* Menu button: phones only (see the 641px breakpoint) */
+.site-nav__item.is-active .site-nav__item-icon {
+    color: var(--accent);
+}
+
+.site-nav__item-label,
+.site-nav__item-description {
+    display: block;
+}
+
+.site-nav__item-label {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+}
+
+.site-nav__item-description {
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+}
+
+.site-nav__user {
+    margin-top: 0.5rem;
+    padding: 0.75rem 0.75rem 0.375rem;
+    border-top: 1px solid var(--hairline);
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+.site-nav__user span {
+    display: block;
+    overflow: hidden;
+    color: var(--text-primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.site-nav__auth {
+    justify-self: end;
+}
+
+/* Inside the bar the button answers with colour only; lifting it would break the line */
+.site-nav__auth .btn:hover {
+    box-shadow: none;
+    transform: none;
+}
+
+.site-nav__auth .btn--primary:active {
+    background: #f08f32;
+}
+
+/* Menu button: compact header only */
 .nav-toggle {
     display: none;
-    align-items: center;
-    gap: 0.6rem;
-    min-height: 2.75rem;
-    padding: 0 1rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
     background: transparent;
     color: var(--text-primary);
-    font: 500 var(--fs-sm) / 1 var(--font-body);
     cursor: pointer;
-    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+    transition: background-color var(--dur-fast) var(--ease);
 }
 
-.nav-toggle:hover {
-    border-color: var(--border-strong);
-    background: rgba(255, 255, 255, 0.04);
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.06);
 }
 
-.nav-toggle:active {
-    transform: scale(0.97);
+.nav-toggle__icon,
+.nav-toggle__icon::before,
+.nav-toggle__icon::after {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform var(--dur) var(--ease), background-color var(--dur-fast) var(--ease);
 }
 
 .nav-toggle__icon {
     position: relative;
-    width: 14px;
-    height: 8px;
-    border-block: 1.5px solid currentColor;
-    transition: border-color var(--dur) var(--ease);
 }
 
 .nav-toggle__icon::before,
 .nav-toggle__icon::after {
     content: "";
     position: absolute;
-    top: 50%;
     left: 0;
-    width: 100%;
-    height: 1.5px;
-    margin-top: -0.75px;
-    background: currentColor;
-    opacity: 0;
-    transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
 }
+
+.nav-toggle__icon::before { transform: translateY(-6px); }
+.nav-toggle__icon::after  { transform: translateY(6px); }
 
 .nav-toggle[aria-expanded="true"] .nav-toggle__icon {
-    border-color: transparent;
+    background: transparent;
 }
 
-.nav-toggle[aria-expanded="true"] .nav-toggle__icon::before {
-    opacity: 1;
-    transform: rotate(45deg);
-}
-
+.nav-toggle[aria-expanded="true"] .nav-toggle__icon::before,
 .nav-toggle[aria-expanded="true"] .nav-toggle__icon::after {
-    opacity: 1;
-    transform: rotate(-45deg);
+    background: var(--text-primary);
 }
 
-@keyframes nav-sheet {
-    from { opacity: 0; transform: translateY(-6px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Current page (aria-current) and current section (detail pages → Explore) */
-.site-nav__link[aria-current="page"],
-.site-nav__link.is-active {
-    color: var(--text-primary);
-}
-
-.site-nav__link[aria-current="page"]::after,
-.site-nav__link.is-active::after {
-    background: var(--accent);
-    opacity: 1;
-    transform: scaleX(1);
-}
+.nav-toggle[aria-expanded="true"] .nav-toggle__icon::before { transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__icon::after  { transform: rotate(-45deg); }
 
 
 /* =========================================================================
@@ -843,10 +995,11 @@ strong {
 .hero {
     position: relative;
     isolation: isolate;
-    height: max(34rem, calc(100vh - var(--header-h)));
-    height: max(34rem, calc(100svh - var(--header-h)));
-    min-height: max(34rem, calc(100vh - var(--header-h)));
-    min-height: max(34rem, calc(100svh - var(--header-h)));
+    display: grid; /* stretches the copy to the full height, and grows when the copy is taller */
+    min-height: max(34rem + var(--header-h), 100vh);
+    min-height: max(34rem + var(--header-h), 100svh);
+    margin-top: calc(-1 * var(--header-h)); /* every hero runs up behind the floating header */
+    padding-top: var(--header-h);
     overflow: hidden;
     background: var(--bg-primary);
 }
@@ -946,7 +1099,7 @@ strong {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    height: 100%;
+    padding-block: 1.5rem;
 }
 
 .hero__title {
@@ -1034,7 +1187,8 @@ html.m-enter .hero[data-enter] .hero__inner > *:nth-child(4) { animation-delay: 
 .page-hero {
     position: relative;
     isolation: isolate;
-    padding-block: clamp(4rem, 9vw, 7.5rem) clamp(3rem, 6vw, 5rem);
+    margin-top: calc(-1 * var(--header-h));
+    padding-block: calc(var(--header-h) + clamp(4rem, 9vw, 7.5rem)) clamp(3rem, 6vw, 5rem);
     overflow: hidden;
     border-bottom: 1px solid var(--hairline);
     background:
@@ -1079,7 +1233,7 @@ html.m-enter .hero[data-enter] .hero__inner > *:nth-child(4) { animation-delay: 
 .page-hero--fill {
     display: flex;
     align-items: center;
-    min-height: calc(100svh - var(--header-h));
+    min-height: 100svh;
     border-bottom: 0;
 }
 
@@ -2037,7 +2191,8 @@ fieldset.field > legend {
 .object-hero {
     position: relative;
     isolation: isolate;
-    padding-block: clamp(1.75rem, 3vw, 2.5rem) clamp(3.5rem, 7vw, 6rem);
+    margin-top: calc(-1 * var(--header-h));
+    padding-block: calc(var(--header-h) + clamp(1.75rem, 3vw, 2.5rem)) clamp(3.5rem, 7vw, 6rem);
     overflow: hidden;
     border-bottom: 1px solid var(--hairline);
     background:
@@ -2531,7 +2686,7 @@ fieldset.field > legend {
 
 /* =========================================================================
    14. RESPONSIVE
-   Breakpoints: 1200 · 1024 · 768 · 640 · 480 (375 inherits 480)
+   Breakpoints: 1200 · 1024 · 960 (compact header) · 768 · 640 · 480 (375 inherits 480)
    ========================================================================= */
 
 @media (max-width: 1200px) {
@@ -2614,10 +2769,6 @@ fieldset.field > legend {
 }
 
 @media (max-width: 768px) {
-    .site-header__inner {
-        gap: 0.5rem;
-    }
-
     .object-hero__grid {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -2653,61 +2804,162 @@ fieldset.field > legend {
     }
 }
 
-/* Compact header: wordmark + Menu button; the links open as a full-width sheet.
-   The full row (wordmark, eight links, Log in) needs a ~1220px viewport,
-   and wider fallback fonts (Linux CI) need ~1310px, so collapse below 1361px. */
-@media (max-width: 1360px) {
-    .nav-toggle {
-        display: inline-flex;
+/* Wide header: the menu box itself is already hidden and only its contents show.
+   Rotating a tablet into the compact layout then has nothing to fade out. */
+@media (min-width: 961px) {
+    .site-nav__menu {
+        visibility: hidden;
     }
 
-    /* The list becomes a sheet under the sticky header (its containing block) */
-    .site-nav__list {
+    .site-nav__menu > * {
+        visibility: visible;
+    }
+}
+
+/* Compact header: logo + Menu button. The menu becomes a panel that fills the
+   screen under the bar, and the dropdown groups become expandable sections.
+   The full row needs ~900px; wider fallback fonts (Linux CI) need a little more. */
+@media (max-width: 960px) {
+    html:has(.site-nav.is-open) {
+        overflow: hidden;
+        scrollbar-gutter: stable; /* no sideways jump where scrollbars take up space */
+    }
+
+    .site-header__bar {
+        grid-template-columns: 1fr auto;
+        padding-right: 0.5rem;
+    }
+
+    .site-nav {
+        display: block;
+        grid-column: 2;
+    }
+
+    .nav-toggle {
+        display: grid;
+    }
+
+    .site-nav__menu {
         position: absolute;
-        top: 100%;
-        right: 0;
-        left: 0;
-        display: none;
+        grid-column: auto; /* sized by the bar itself, not by its grid columns */
+        top: calc(100% + 0.5rem);
+        right: -1px;
+        left: -1px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        height: calc(100vh - var(--header-h) - 0.75rem);
+        height: calc(100dvh - var(--header-h) - 0.75rem);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: var(--bg-secondary);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition:
+            opacity var(--dur) var(--ease),
+            transform var(--dur) var(--ease),
+            visibility var(--dur);
+    }
+
+    .site-nav.is-open .site-nav__menu {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition-duration: var(--dur), var(--dur), 0s;
+    }
+
+    /* Only the links scroll; the auth button stays in reach below them */
+    .site-nav__list {
+        flex: 1;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        padding: 0.5rem max(var(--gutter), (100% - var(--container)) / 2) 1rem;
-        border-bottom: 1px solid var(--hairline);
-        background: rgba(8, 9, 20, 0.97);
-        max-height: calc(100dvh - 100%);
+        min-height: 0;
+        padding: 0.5rem;
         overflow-y: auto;
         overscroll-behavior: contain;
     }
 
-    .site-nav.is-open .site-nav__list {
-        display: flex;
-        animation: nav-sheet var(--dur) var(--ease) both;
+    .site-nav__list > li + li {
+        border-top: 1px solid var(--hairline);
     }
 
     .site-nav__link {
         width: 100%;
-        min-height: 3rem;
-        padding: 0;
+        min-height: 3.5rem;
+        padding: 0 0.75rem;
         font-size: 1.0625rem;
     }
 
-    .site-nav__list li + li .site-nav__link {
+    .site-nav__link:focus-visible {
+        outline-offset: -2px;
+    }
+
+    .site-nav__link:hover,
+    .site-nav__group.is-open .site-nav__link {
+        background: transparent;
+    }
+
+    .site-nav__link.is-active::after {
+        position: static;
+        margin: 0 0 0 0.35rem;
+    }
+
+    .site-nav__chevron {
+        order: 1;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin: 0 0 0 auto;
+    }
+
+    /* Expandable section: the row grows from 0 to its content height */
+    .site-nav__panel {
+        position: static;
+        display: grid;
+        grid-template-rows: 0fr;
+        width: auto;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        transform: none;
+        transition:
+            grid-template-rows var(--dur) var(--ease),
+            opacity var(--dur) var(--ease),
+            visibility var(--dur);
+    }
+
+    .site-nav__group.is-open .site-nav__panel {
+        grid-template-rows: 1fr;
+        transition-duration: var(--dur), var(--dur), 0s;
+    }
+
+    /* A closed menu hides its open section too */
+    .site-nav:not(.is-open) .site-nav__panel {
+        visibility: hidden;
+    }
+
+    .site-nav__panel-inner {
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .site-nav__panel-inner > :last-child {
+        padding-bottom: 0.75rem;
+    }
+
+    .site-nav__auth {
+        justify-self: stretch;
+        padding: 0.75rem;
         border-top: 1px solid var(--hairline);
     }
 
-    .site-nav__link::after {
-        right: 0;
-        bottom: 50%;
-        left: auto;
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        transform: translateY(50%) scale(0);
-    }
-
-    .site-nav__link[aria-current="page"]::after,
-    .site-nav__link.is-active::after {
-        transform: translateY(50%) scale(1);
+    .site-nav__auth .btn {
+        width: 100%;
+        min-height: 3rem;
     }
 }
 
@@ -2943,22 +3195,6 @@ fieldset.field > legend {
     padding: 0 1.15rem;
 }
 
-.site-nav__auth {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-left: 0.75rem;
-}
-
-.site-nav__user {
-    max-width: 14rem;
-    overflow: hidden;
-    color: var(--text-muted);
-    font-size: var(--fs-sm);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
 .auth-backdrop {
     position: fixed;
     inset: 0;
@@ -3047,24 +3283,6 @@ fieldset.field > legend {
 
 .auth-close:hover {
     color: var(--text-primary);
-}
-
-/* Compact header: the auth control is the last row of the Menu sheet (same breakpoint) */
-@media (max-width: 1360px) {
-    .site-nav__auth {
-        margin-left: 0;
-        padding-top: 0.75rem;
-        border-top: 1px solid var(--hairline);
-    }
-
-    .site-nav__auth .btn {
-        flex: 1;
-        min-height: 2.75rem;
-    }
-
-    .site-nav__user {
-        display: none;
-    }
 }
 
 /* Compare page: two equal pickers that stack on narrow screens */

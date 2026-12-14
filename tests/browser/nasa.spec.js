@@ -1,6 +1,7 @@
 // AI-assisted - see AI-USAGE.md #5.
 import { test, expect } from '@playwright/test';
 import { mockNasa, responses } from './nasa-mocks.js';
+import { followNavLink } from './nav-helpers.js';
 import { meta } from '../fixtures/nasa.mjs';
 
 test.beforeEach(async ({ page }) => { await mockNasa(page); });
@@ -34,9 +35,9 @@ test('previously loaded data survives offline navigation and cached server respo
   await page.route('**/api/asteroids', (route) => route.fulfill({ json: { data: responses.asteroids.slice(0, 2), meta: { ...meta, cached: true, stale: true } } }));
   await page.goto('/asteroids');
   await expect(page.getByText(/Showing previously cached NASA data/)).toBeVisible();
-  await page.getByRole('navigation', { name: 'Main', exact: true }).getByRole('link', { name: 'Explore', exact: true }).click();
+  await followNavLink(page, 'Explore');
   await context.setOffline(true);
-  await page.getByRole('navigation', { name: 'Main', exact: true }).getByRole('link', { name: 'Asteroids', exact: true }).click();
+  await followNavLink(page, 'Asteroids');
   await expect(page.getByText(/Offline\./)).toBeVisible();
   await expect(page.locator('#asteroid-grid .card')).toHaveCount(2);
   await context.setOffline(false);
@@ -55,7 +56,7 @@ test('image search uses explicit submission, empty results, and does not alter f
   await page.route('**/api/images?*', (route) => { calls++; return route.fulfill({ json: { data: calls === 1 ? responses.images : [], meta } }); });
   await page.goto('/explore');
   await page.getByRole('button', { name: 'Add Mars to favourites', exact: true }).click();
-  await page.getByRole('navigation', { name: 'Main', exact: true }).getByRole('link', { name: 'Gallery' }).click();
+  await followNavLink(page, 'Gallery');
   await page.getByLabel('NASA image keywords').fill('orion');
   expect(calls).toBe(0);
   await page.getByRole('button', { name: 'Search NASA images' }).click();
@@ -63,7 +64,7 @@ test('image search uses explicit submission, empty results, and does not alter f
   await page.getByLabel('NASA image keywords').fill('unfindable');
   await page.getByRole('button', { name: 'Search NASA images' }).click();
   await expect(page.getByText('No NASA images match. Try a different search.')).toBeVisible();
-  await page.getByRole('navigation', { name: 'Main', exact: true }).getByRole('link', { name: 'Favourites' }).click();
+  await followNavLink(page, 'Favourites');
   await expect(page).toHaveURL(/\/favourites$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Favourites' })).toBeVisible();
   await expect(page.locator('.card-grid .card__title')).toHaveText('Mars');
