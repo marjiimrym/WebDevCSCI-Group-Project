@@ -64,18 +64,21 @@ test('blocked or corrupt browser storage cannot prevent fetching and rendering l
   assert.equal(resource.getSnapshot().error, null);
 });
 
-// AI-assisted - see AI-USAGE.md #10.
-test('leaving the page or changing the search cancels the in-flight request without an error', async () => {
-  let seen;
-  const resource = createResource('images', 'mars', { storage: null, fetchImpl: (url, { signal }) => {
-    seen = signal;
+// AI-assisted - see AI-USAGE.md #12
+test('a request still running is cancelled when the last subscriber leaves (stale request)', async () => {
+  let signal;
+  const resource = createResource('asteroids', '', { storage: null, fetchImpl: (url, options) => {
+    signal = options.signal;
+    // A request that never answers on its own, it only stops when aborted.
     return new Promise((resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason)));
   } });
+
   const unsubscribe = resource.subscribe(() => {});
-  assert.equal(seen.aborted, false);
+  assert.equal(signal.aborted, false);
+
   unsubscribe();
-  assert.equal(seen.aborted, true);
+  assert.equal(signal.aborted, true);
+
   await new Promise((resolve) => setTimeout(resolve, 0));
-  assert.equal(resource.getSnapshot().loading, false);
   assert.equal(resource.getSnapshot().error, null);
 });

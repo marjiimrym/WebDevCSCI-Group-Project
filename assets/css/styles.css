@@ -1655,15 +1655,25 @@ html.m-enter .hero[data-enter] .hero__inner > *:nth-child(4) { animation-delay: 
 .object-card {
     isolation: isolate;
     border-radius: 14px;
+    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 
 .object-card:hover {
-    transform: translateY(-2px);
+    transform: none;
+}
+
+.object-card:focus-within {
+    border-color: var(--accent-line);
+    box-shadow: var(--shadow-lift);
 }
 
 .object-card .card__media {
     aspect-ratio: 16 / 10;
     max-height: 230px;
+}
+
+.object-card:hover .card__media img {
+    transform: none;
 }
 
 .object-card .card__body {
@@ -3074,3 +3084,4 @@ fieldset.field > legend {
     padding-top: 0;
     border-top: 0;
 }
+/* AI-assisted - see AI-USAGE.md #14. */

@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #5 and #10 (request cancellation).
+// AI-assisted - see AI-USAGE.md #5.
 import { envelopeSchema } from '../../shared/nasa-contract.js';
 import asteroidSample from '../../data/asteroids.json' with { type: 'json' };
 
@@ -35,7 +35,7 @@ export function createResource(kind, query = '', {
   } catch { /* Storage can be unavailable in private browsing. */ }
   let state = { ...initial, loading: true, error: null, offline: !online() };
   let inFlight;
-  let controller;
+  let controller; // aborts the request in flight when nobody needs it any more
   let lastAttempt = 0;
   let timer;
   const listeners = new Set();
@@ -56,13 +56,14 @@ export function createResource(kind, query = '', {
     }
     lastAttempt = Date.now();
     publish({ ...state, loading: true, offline: false, error: null });
-    controller = new AbortController();
-    const { signal } = controller;
+    const request = new AbortController();
+    controller = request;
     inFlight = (async () => {
       try {
         const suffix = kind === 'images' ? `?${new URLSearchParams({ q: query })}` : '';
         const response = await fetchImpl(`${configuredBase}/api/${kind}${suffix}`, {
-          signal: AbortSignal.any([signal, AbortSignal.timeout(40000)]), headers: { Accept: 'application/json' },
+          // Stops when cancelled as stale (see unsubscribe below) or after 40 s. AI-assisted - see AI-USAGE.md #12
+          signal: AbortSignal.any ? AbortSignal.any([request.signal, AbortSignal.timeout(40000)]) : request.signal, headers: { Accept: 'application/json' },
         });
         const parsed = schema.safeParse(await response.json());
         if (!parsed.success || (!response.ok && !['unavailable', 'disabled'].includes(parsed.data.meta.source))) throw new Error('API unavailable');
@@ -75,17 +76,13 @@ export function createResource(kind, query = '', {
           publish({ ...envelope, loading: false, offline: false, error: response.ok ? null : envelope.meta.message });
         }
       } catch {
-        // Cancelled because the page unmounted or the search changed: no error, and reload on next subscribe.
-        if (signal.aborted) {
-          lastAttempt = 0;
-          publish({ ...state, loading: false });
-          return;
-        }
+        if (request.signal.aborted) return; // cancelled on purpose because nobody shows this data: not an error
         publish({ ...state, loading: false, offline: !online(), error: 'Could not update NASA data. Please try again.',
           meta: { ...state.meta, cached: state.meta.source === 'nasa', stale: true } });
       }
     })();
-    try { await inFlight; } finally { inFlight = null; }
+    const current = inFlight;
+    try { await current; } finally { if (inFlight === current) inFlight = null; }
   }
   const connectivity = () => {
     if (online()) void load();
@@ -108,8 +105,11 @@ export function createResource(kind, query = '', {
       return () => {
         listeners.delete(listener);
         if (!listeners.size) {
-          clearInterval(timer);
+          // Nobody shows this data any more (page left or a new search): cancel the stale request. AI-assisted - see AI-USAGE.md #12
           controller?.abort();
+          inFlight = null;
+          lastAttempt = 0;
+          clearInterval(timer);
           globalThis.removeEventListener?.('online', connectivity);
           globalThis.removeEventListener?.('offline', connectivity);
         }

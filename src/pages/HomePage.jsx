@@ -1,9 +1,12 @@
+// AI-assisted - see AI-USAGE.md #14.
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 // AI-assisted - see AI-USAGE.md #5.
 import NasaHighlights from '../components/NasaHighlights.jsx';
 import ObjectCard from '../components/ObjectCard.jsx';
 import HeroBackdrop from '../components/ui/HeroBackdrop.jsx';
 import objects from '../../data/objects.json';
+import ScrollReveal from '../components/motion/ScrollReveal.jsx';
 
 const featuredIds = ['moon', 'mars', 'galaxy'];
 const featuredObjects = featuredIds
@@ -14,24 +17,24 @@ export default function HomePage({ favouriteIds = [], onToggleFavourite }) {
   return (
     <main id="main" tabIndex={-1}>
         {/* Hero */}
-        <section className="hero" data-enter aria-labelledby="hero-title">
+        <section className="hero" aria-labelledby="hero-title">
             <HeroBackdrop variant="home" />
 
             <div className="container hero__inner">
-                <p className="eyebrow">
+                <motion.p className="eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42 }}>
                     <span>NASA Data <span className="eyebrow__sep" aria-hidden="true">•</span></span>
                     <span>Space Discovery <span className="eyebrow__sep" aria-hidden="true">•</span></span>
                     <span>Astronomy</span>
-                </p>
+                </motion.p>
                 <h1 id="hero-title" className="hero__title">
-                    <span className="hero__line">Explore 26 objects.</span>{' '}
-                    <span className="hero__line hero__line--accent">An astronomy catalogue.</span>
+                    <motion.span className="hero__line" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.58, delay: 0.08, ease: 'easeOut' }}>Explore 26 objects.</motion.span>{' '}
+                    <motion.span className="hero__line hero__line--accent" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.58, delay: 0.2, ease: 'easeOut' }}>An astronomy catalogue.</motion.span>
                 </h1>
-                <p className="lede hero__lede">Browse 26 objects, from the Moon to the Andromeda Galaxy. Each one has a clear summary, key facts and a full profile.</p>
-                <div className="hero__actions">
+                <motion.p className="lede hero__lede" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.48, delay: 0.34 }}>Browse 26 objects, from the Moon to the Andromeda Galaxy. Each one has a clear summary, key facts and a full profile.</motion.p>
+                <motion.div className="hero__actions" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.46 }}>
                     <Link className="btn btn--primary btn--lg" to="/explore">Open the catalogue <span className="arrow" aria-hidden="true">→</span></Link>
                     <a className="btn btn--ghost btn--lg" href="#discover">See how it works</a>
-                </div>
+                </motion.div>
             </div>
 
             <div className="scroll-cue" aria-hidden="true">
@@ -101,7 +104,7 @@ export default function HomePage({ favouriteIds = [], onToggleFavourite }) {
         {/* 03 A universe to discover */}
         <section className="section" aria-labelledby="features-title">
             <div className="container">
-                <div className="section-head">
+                <ScrollReveal className="section-head">
                     <div>
                         <p className="section-label"><span className="section-label__num">03</span>A universe to discover</p>
                         <h2 id="features-title" className="section-title">Four ways into the cosmos.</h2>
@@ -109,34 +112,34 @@ export default function HomePage({ favouriteIds = [], onToggleFavourite }) {
                     <div className="section-head__aside">
                         <p className="text">Cosmic Explorer is designed around a simple loop: browse the collection, narrow it down, and go deep on the objects that catch your eye.</p>
                     </div>
-                </div>
+                </ScrollReveal>
 
-                <ul className="features" role="list">
-                    <li className="feature">
+                <motion.ul className="features" role="list" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.16 }} variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }}>
+                    <motion.li className="feature" variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.45 } } }}>
                         <span className="icon icon--orbit" aria-hidden="true"></span>
                         <p className="feature__label">Discover</p>
                         <h3 className="feature__title">Browse celestial objects.</h3>
                         <p className="feature__text">Move through planets, moons, stars and galaxies in one consistent catalogue.</p>
-                    </li>
-                    <li className="feature">
+                    </motion.li>
+                    <motion.li className="feature" variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.45 } } }}>
                         <span className="icon icon--search" aria-hidden="true"></span>
                         <p className="feature__label">Search</p>
                         <h3 className="feature__title">Find objects quickly.</h3>
                         <p className="feature__text">Jump straight to the object you are looking for by name.</p>
-                    </li>
-                    <li className="feature">
+                    </motion.li>
+                    <motion.li className="feature" variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.45 } } }}>
                         <span className="icon icon--filter" aria-hidden="true"></span>
                         <p className="feature__label">Filter</p>
                         <h3 className="feature__title">Narrow down discoveries.</h3>
                         <p className="feature__text">Filter by type of object and sort by distance from Earth, name or size.</p>
-                    </li>
-                    <li className="feature">
+                    </motion.li>
+                    <motion.li className="feature" variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.45 } } }}>
                         <span className="icon icon--planet" aria-hidden="true"></span>
                         <p className="feature__label">Learn</p>
                         <h3 className="feature__title">Explore detailed information.</h3>
                         <p className="feature__text">Open any object for its key facts, structure and the science behind it.</p>
-                    </li>
-                </ul>
+                    </motion.li>
+                </motion.ul>
             </div>
         </section>
 

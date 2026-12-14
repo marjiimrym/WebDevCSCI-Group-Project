@@ -1,4 +1,5 @@
 //this file is responsible for the client-side Missions data fetcher with localStorage fallback caching
+//See AI-USAGE.md #10
 
 import { MISSION_ENDPOINTS, MISSION_NORMALIZERS } from '../../shared/missions-contract.js';
 
@@ -21,7 +22,7 @@ function writeCachedMissionFeed(kind, payload) {
   try {
     globalThis.localStorage?.setItem(`${STORAGE_PREFIX}${kind}`, JSON.stringify(payload));
   } catch {
-    // Storage is full or blocked (e.g. private mode) – skip caching, the page still works.
+    // Storage is full or blocked – skip caching, the page still works.
   }
 }
 

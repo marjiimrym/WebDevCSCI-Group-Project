@@ -2,7 +2,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+// AI-assisted - see AI-USAGE.md #14.
 import AuthModal from './AuthModal.jsx';
+import { AnimatePresence } from 'motion/react';
 
 const links = [
   ['/explore', 'Explore'],
@@ -92,7 +94,7 @@ export default function Header() {
           </ul>
         </nav>
       </div>
-      {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
+      <AnimatePresence>{authOpen && <AuthModal key="header-auth" onClose={() => setAuthOpen(false)} />}</AnimatePresence>
     </header>
   );
 }

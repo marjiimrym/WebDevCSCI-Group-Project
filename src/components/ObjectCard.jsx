@@ -1,6 +1,8 @@
+// AI-assisted - see AI-USAGE.md #14.
 import { Link } from 'react-router-dom';
 import FavouriteButton from './FavouriteButton.jsx';
 import { objectImage } from '../data/images.js';
+import { motion } from 'motion/react';
 
 function formatDistance(kilometres) {
   if (!kilometres) return 'Here';
@@ -19,7 +21,7 @@ function formatDistance(kilometres) {
 
 export default function ObjectCard({ object, isFavourite, onToggleFavourite }) {
   return (
-    <article className={`card object-card type-${object.tag.toLowerCase()}`}>
+    <motion.article className={`card object-card type-${object.tag.toLowerCase()}`} whileHover={{ y: -5 }} transition={{ duration: 0.2, ease: 'easeOut' }}>
       <div className="card__media">
         <img src={objectImage(object.cover)} alt="" width="1200" height="750" loading="lazy" />
       </div>
@@ -38,6 +40,6 @@ export default function ObjectCard({ object, isFavourite, onToggleFavourite }) {
         </h3>
         <p className="card__text">{object.summary}</p>
       </div>
-    </article>
+    </motion.article>
   );
 }

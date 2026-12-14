@@ -1,5 +1,7 @@
+// AI-assisted - see AI-USAGE.md #14.
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { motion, useReducedMotion } from 'motion/react';
 import { useAuth } from '../context/AuthContext.jsx';
 
 function friendlyError(code) {
@@ -14,15 +16,24 @@ function friendlyError(code) {
       return 'Password must be at least 6 characters.';
     case 'auth/invalid-email':
       return 'Please enter a valid email address.';
+    case 'auth/operation-not-allowed':
+    case 'auth/configuration-not-found':
+      return 'Email/password sign-in is not enabled in Firebase Authentication yet.';
+    case 'auth/too-many-requests':
+      return 'Too many attempts. Please wait a moment and try again.';
+    case 'auth/network-request-failed':
+      return 'Network error. Check your connection and try again.'; 
     default:
-      return 'Something went wrong. Please try again.';
+      return code ? `Something went wrong (${code}). Please try again.` : 'Something went wrong. Please try again.';
   }
 }
-export default function AuthModal({ onClose }) {
+export default function AuthModal({ initialMode = 'login', onClose }) {
   const { login, signup } = useAuth();
-  const [mode, setMode] = useState('login'); 
+  const reduce = useReducedMotion();
+  const [mode, setMode] = useState(initialMode); 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -42,6 +53,11 @@ export default function AuthModal({ onClose }) {
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+    //to enture passwords match before firebase on signup
+    if (mode === 'signup' && password !== confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
     setBusy(true);
     try {
       if (mode === 'login') await login(email, password);
@@ -57,18 +73,23 @@ export default function AuthModal({ onClose }) {
 
   function switchMode() {
     setMode(mode === 'login' ? 'signup' : 'login');
+    setConfirmPassword('');
     setError('');
   }
 
   return createPortal(
-    <div className="auth-backdrop" onClick={onClose}>
-      <form
+    <motion.div className="auth-backdrop" onClick={onClose} initial={{ opacity: reduce ? 1 : 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.2 }}>
+      <motion.form
         className="auth-card"
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-title"
         onClick={(e) => e.stopPropagation()}
         onSubmit={handleSubmit}
+        initial={reduce ? { opacity: 1 } : { opacity: 0, y: 18, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 10, scale: 0.985 }}
+        transition={{ duration: reduce ? 0 : 0.24, ease: 'easeOut' }}
       >
         <p className="auth-card__eyebrow">{mode === 'login' ? 'Welcome back' : 'Join the crew'}</p>
         <h2 id="auth-title" className="auth-card__title">
@@ -88,7 +109,6 @@ export default function AuthModal({ onClose }) {
             onChange={(e) => setEmail(e.target.value)}
           />
         </label>
-
         <label className="auth-field" htmlFor="auth-password">
           Password
           <input
@@ -102,6 +122,22 @@ export default function AuthModal({ onClose }) {
             onChange={(e) => setPassword(e.target.value)}
           />
         </label>
+
+        {mode === 'signup' && (
+          <label className="auth-field" htmlFor="auth-confirm-password">
+            Confirm password
+            <input
+              id="auth-confirm-password"
+              className="input"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={6}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+            />
+          </label>
+        )}
 
         {error && <p className="auth-error" role="alert">{error}</p>}
 
@@ -119,8 +155,8 @@ export default function AuthModal({ onClose }) {
         <button type="button" className="auth-close" onClick={onClose} aria-label="Close">
           ×
         </button>
-      </form>
-    </div>,
+      </motion.form>
+    </motion.div>,
     document.body,
   );
 }

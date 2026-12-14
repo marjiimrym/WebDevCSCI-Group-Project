@@ -1,5 +1,7 @@
+// AI-assisted - see AI-USAGE.md #14.
 import { Link } from 'react-router-dom';
 import HeroBackdrop from '../components/ui/HeroBackdrop.jsx';
+import ScrollReveal from '../components/motion/ScrollReveal.jsx';
 
 export default function AboutPage() {
   return (
@@ -14,7 +16,7 @@ export default function AboutPage() {
         </section>
 
         {/* At a glance */}
-        <section className="section section--tight" aria-labelledby="glance-title">
+        <ScrollReveal as="section" className="section section--tight">
             <div className="container">
                 <h2 id="glance-title" className="facts-panel__title">Project at a glance</h2>
                 <dl className="facts">
@@ -24,10 +26,10 @@ export default function AboutPage() {
                     <div className="fact"><dt>Works with</dt><dd>Keyboard, screen readers, phones</dd></div>
                 </dl>
             </div>
-        </section>
+        </ScrollReveal>
 
         {/* 01 What is it */}
-        <section className="section section--tight" aria-labelledby="what-title">
+        <ScrollReveal as="section" className="section section--tight">
             <div className="container split">
                 <div className="split__head">
                     <p className="section-label"><span className="section-label__num">01</span>The product</p>
@@ -60,10 +62,10 @@ export default function AboutPage() {
                     </ul>
                 </div>
             </div>
-        </section>
+        </ScrollReveal>
 
         {/* 02 Why */}
-        <section className="section section--tight section--alt" aria-labelledby="why-title">
+        <ScrollReveal as="section" className="section section--tight section--alt">
             <div className="container split">
                 <div className="split__head">
                     <p className="section-label"><span className="section-label__num">02</span>The reason</p>
@@ -75,46 +77,46 @@ export default function AboutPage() {
                     <p className="text">Our team applied that brief to astronomy. Planets, moons, stars and galaxies form the collection; NASA's public API platform is the data source. The work is delivered in five graded milestones, so the product grows from a static prototype into a deployed application.</p>
                 </div>
             </div>
-        </section>
+        </ScrollReveal>
 
         {/* 03 Data sources */}
-        <section className="section section--tight" aria-labelledby="data-title">
+        <ScrollReveal as="section" className="section section--tight">
             <div className="container split">
                 <div className="split__head">
                     <p className="section-label"><span className="section-label__num">03</span>Data sources</p>
                     <h2 id="data-title" className="section-title">Powered by NASA Open APIs.</h2>
                 </div>
                 <div className="split__body">
-                    <p className="text">The primary data source for Cosmic Explorer is NASA's public API platform at <a className="text-link" href="https://api.nasa.gov/" rel="external">api.nasa.gov</a>. Potential endpoints and datasets include:</p>
+                    <p className="text">Live data comes from NASA's public API platform at <a className="text-link" href="https://api.nasa.gov/" rel="external">api.nasa.gov</a>, through our own server, which keeps the API key private and caches responses:</p>
                     <ul className="tiles" role="list">
                         <li className="tile">
                             <p className="tile__index">01</p>
                             <h3 className="tile__title">APOD</h3>
-                            <p className="tile__text">Astronomy Picture of the Day.</p>
+                            <p className="tile__text">Astronomy Picture of the Day, on the Daily Image page.</p>
                         </li>
                         <li className="tile">
                             <p className="tile__index">02</p>
                             <h3 className="tile__title">Near Earth Objects</h3>
-                            <p className="tile__text">Near Earth Object Web Service.</p>
+                            <p className="tile__text">NeoWs close approaches, on the Asteroids page.</p>
                         </li>
                         <li className="tile">
                             <p className="tile__index">03</p>
-                            <h3 className="tile__title">Mars Rover Photos</h3>
-                            <p className="tile__text">Imagery from NASA's Mars rovers.</p>
+                            <h3 className="tile__title">Image and Video Library</h3>
+                            <p className="tile__text">Mission photos and telescope imagery, on the Gallery page.</p>
                         </li>
                         <li className="tile">
                             <p className="tile__index">04</p>
-                            <h3 className="tile__title">Earth Imagery</h3>
-                            <p className="tile__text">Earth imagery and related datasets.</p>
+                            <h3 className="tile__title">DONKI</h3>
+                            <p className="tile__text">Solar flare reports, on the Space Weather page.</p>
                         </li>
                     </ul>
-                    <p className="nasa__note">The team will finalize the specific endpoints after evaluating available data for search, filtering, and detailed object views.</p>
+                    <p className="nasa__note">The Missions page also uses three open, non-NASA sources: <a className="text-link" href="https://wheretheiss.at/" rel="external">Where the ISS at?</a> for the station's position, <a className="text-link" href="https://thespacedevs.com/llapi" rel="external">Launch Library 2</a> for upcoming launches and <a className="text-link" href="https://spaceflightnewsapi.net/" rel="external">Spaceflight News API</a> for news.</p>
                 </div>
             </div>
-        </section>
+        </ScrollReveal>
 
         {/* 04 Technology */}
-        <section className="section section--tight section--alt" aria-labelledby="tech-title">
+        <ScrollReveal as="section" className="section section--tight section--alt">
             <div className="container split">
                 <div className="split__head">
                     <p className="section-label"><span className="section-label__num">04</span>Technology</p>
@@ -123,7 +125,7 @@ export default function AboutPage() {
                 <div className="split__body">
                     <div className="tech">
                         <div className="tech__panel">
-                            <p className="status status--current">Now</p>
+                            <p className="status status--upcoming">Milestone 1</p>
                             <h3 className="tech__title">Static prototype</h3>
                             <ul className="tech__list" role="list">
                                 <li>HTML5 — semantic, accessible markup <span>M1</span></li>
@@ -131,24 +133,24 @@ export default function AboutPage() {
                                 <li>Responsive from 375px to wide desktop <span>M1</span></li>
                             </ul>
                         </div>
-                        <div className="tech__panel tech__panel--next">
-                            <p className="status status--upcoming">Next</p>
+                        <div className="tech__panel">
+                            <p className="status status--current">Now</p>
                             <h3 className="tech__title">React application</h3>
                             <ul className="tech__list" role="list">
                                 <li>React + Vite components and state <span>M2</span></li>
-                                <li>Live NASA API with loading and error states <span>M3</span></li>
-                                <li>Client-side routing for detail views <span>M3</span></li>
+                                <li>Live NASA data with loading and error states <span>M3</span></li>
+                                <li>Client-side routing for 12 pages and 26 detail views <span>M3</span></li>
                                 <li>Favourites persisted in localStorage <span>M3</span></li>
-                                <li>Automated tests and public deployment <span>M3</span></li>
+                                <li>Unit and browser tests on every push <span>M3</span></li>
                             </ul>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </ScrollReveal>
 
         {/* 05 Team */}
-        <section className="section" aria-labelledby="team-title">
+        <ScrollReveal as="section" className="section">
             <div className="container">
                 <div className="section-head">
                     <div>
@@ -186,7 +188,7 @@ export default function AboutPage() {
                     </li>
                 </ul>
             </div>
-        </section>
+        </ScrollReveal>
     </main>
   );
 }

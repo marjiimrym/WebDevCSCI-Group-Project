@@ -4,6 +4,7 @@ import useNasa from '../hooks/useNasa.js';
 import DataStatus from '../components/DataStatus.jsx';
 import { filterAsteroids } from '../../assets/js/asteroid-filters.js';
 import HeroBackdrop from '../components/ui/HeroBackdrop.jsx';
+import AnimatedList from '../components/motion/AnimatedList.jsx';
 
 const num = new Intl.NumberFormat('en-CA');
 const formatDate = (iso) => new Date(iso).toLocaleDateString('en-CA', {
@@ -82,7 +83,7 @@ export default function AsteroidsPage() {
             </h2>
             <p className="notice">“Potentially hazardous” is NASA's label for large asteroids whose orbits pass near Earth's, not a prediction of impact</p>
           </div>
-          <ul className="card-grid" id="asteroid-grid" role="list">
+          <AnimatedList className="card-grid" id="asteroid-grid" role="list" limit={4}>
             {results.map((asteroid) => (
               <li key={asteroid.id}>
                 <article className={`card ${asteroid.hazardous ? 'type-hazard' : 'type-asteroid'}`}>
@@ -100,7 +101,7 @@ export default function AsteroidsPage() {
                 </article>
               </li>
             ))}
-          </ul>
+          </AnimatedList>
           <p className="results__status" id="results-status" hidden={results.length > 0}>{asteroids.length ? 'No asteroids match. Try a different name or filter.' : resource.loading ? 'Loading asteroid approaches…' : 'No asteroid approaches reported for this period.'}</p>
         </div>
       </section>

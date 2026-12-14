@@ -1,3 +1,4 @@
+//see AI-USAGE.md #11
 import {createContext, useContext, useEffect, useState} from 'react'
 import{
     onAuthStateChanged,
@@ -5,7 +6,8 @@ import{
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
 } from 'firebase/auth'
-import {auth} from '../firebase.js';
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { auth, db } from '../firebase.js'; //changed to import db
 
 const AuthContext = createContext(null)
 export function AuthProvider({children}){
@@ -19,11 +21,25 @@ export function AuthProvider({children}){
         });
     }, []);
 
+    async function signup(email, password) {
+        const credential = await createUserWithEmailAndPassword(auth, email.trim(), password);
+        try {
+            await setDoc(
+                doc(db, 'users', credential.user.uid),
+                { email: credential.user.email, favourites: [], createdAt: serverTimestamp() },
+                { merge: true },
+            );
+        } catch {
+            // Firestore sync errors are surfaced by useFavourites; do not fail account creation.
+        }
+        return credential;
+    }
+
     const value = {
     user,
     loading,
-    signup: (email, password) => createUserWithEmailAndPassword(auth, email, password),
-    login: (email, password) => signInWithEmailAndPassword(auth, email, password),
+    signup,
+    login: (email, password) => signInWithEmailAndPassword(auth, email.trim(), password),
     logout: () => signOut(auth),
   };
 
