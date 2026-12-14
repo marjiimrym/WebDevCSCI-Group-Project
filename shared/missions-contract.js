@@ -6,9 +6,16 @@ export const MISSION_ENDPOINTS = {
   news: 'https://api.spaceflightnewsapi.net/v4/articles/?limit=12',
 };
 
+// AI-assisted - see AI-USAGE.md #14.
 function cleanText(value, maxLength) {
   if (typeof value !== 'string') return '';
   return value.replace(/\s+/g, ' ').trim().slice(0, maxLength);
+}
+
+function finiteOrNull(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
 }
 
 export function httpsUrl(value) {
@@ -26,9 +33,10 @@ export function normalizeIss(payload) {
   if (!payload || typeof payload !== 'object') throw new Error('Invalid ISS telemetry payload');
   const latitude = Number(payload.latitude);
   const longitude = Number(payload.longitude);
-  const altitudeKm = Number(payload.altitude ?? payload.altitudeKm);
-  const velocityKph = Number(payload.velocity ?? payload.velocityKph);
-  const footprintKm = Number(payload.footprint ?? payload.footprintKm);
+  const altitudeKm = finiteOrNull(payload.altitude ?? payload.altitudeKm);
+  const velocityKph = finiteOrNull(payload.velocity ?? payload.velocityKph);
+  const footprintKm = finiteOrNull(payload.footprint ?? payload.footprintKm);
+  const timestamp = finiteOrNull(payload.timestamp);
 
   if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
     throw new Error('Missing ISS coordinates');
@@ -39,11 +47,11 @@ export function normalizeIss(payload) {
     name: cleanText(payload.name, 40).toUpperCase() || 'ISS',
     latitude,
     longitude,
-    altitudeKm: Number.isFinite(altitudeKm) ? altitudeKm : 0,
-    velocityKph: Number.isFinite(velocityKph) ? velocityKph : 0,
-    visibility: cleanText(payload.visibility, 30).toLowerCase() || 'daylight',
-    footprintKm: Number.isFinite(footprintKm) ? footprintKm : 0,
-    timestamp: Number(payload.timestamp) || Math.floor(Date.now() / 1000),
+    altitudeKm,
+    velocityKph,
+    visibility: cleanText(payload.visibility, 30).toLowerCase() || null,
+    footprintKm,
+    timestamp,
   };
 }
 

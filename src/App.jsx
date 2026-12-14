@@ -1,4 +1,5 @@
-import { Suspense } from 'react';
+// AI-assisted - see AI-USAGE.md #14.
+import { Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -18,6 +19,7 @@ import MissionsPage from './pages/MissionsPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import legacyRoutes from './data/legacyRoutes.json';
 import useFavourites from './hooks/useFavourites.js';
+import PageTransition from './components/motion/PageTransition.jsx';
 
 
 
@@ -26,11 +28,17 @@ function LegacyRedirect({ to }) {
   return <Navigate to={`${to}${search}${hash}`} replace />;
 }
 
-  function AppRoutes({ favouriteIds, onToggleFavourite, syncError }) {
+function AppRoutes({ favouriteIds, onToggleFavourite, syncError }) {
     const location = useLocation();
+    const [hasHydrated, setHasHydrated] = useState(false);
+
+    useEffect(() => {
+      const frame = requestAnimationFrame(() => setHasHydrated(true));
+      return () => cancelAnimationFrame(frame);
+    }, []);
 
     return (
-      <div key={location.pathname} className="page-transition">
+      <PageTransition pathname={location.pathname} animate={hasHydrated}>
         <Routes location={location}>
           <Route path="/" element={<HomePage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
           <Route path="/explore" element={<ExplorePage favouriteIds={favouriteIds} onToggleFavourite={onToggleFavourite} />} />
@@ -49,7 +57,7 @@ function LegacyRedirect({ to }) {
           ))}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
-      </div>
+      </PageTransition>
     );
   }
 

@@ -1,8 +1,10 @@
+// AI-assisted - see AI-USAGE.md #14.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeIss, normalizeLaunches, normalizeNews } from '../shared/missions-contract.js';
 import { createMissionsService } from '../server/missions.js';
 import { fetchMissionFeed } from '../src/lib/missions-client.js';
+import { appendUniqueSample, buildTrackSegments, projectToMap } from '../src/lib/iss-tracking.js';
 
 test('normalizeIss formats Where the ISS at? telemetry', () => {
   const iss = normalizeIss({
@@ -23,6 +25,27 @@ test('normalizeIss formats Where the ISS at? telemetry', () => {
   assert.equal(iss.velocityKph, 27538.4);
   assert.equal(iss.visibility, 'eclipsed');
   assert.equal(iss.footprintKm, 4572.2);
+});
+
+test('normalizeIss leaves missing optional telemetry and timestamps unavailable', () => {
+  const iss = normalizeIss({ latitude: 12.5, longitude: -45.2, altitude: null, velocity: '', footprint: undefined });
+  assert.equal(iss.latitude, 12.5);
+  assert.equal(iss.longitude, -45.2);
+  assert.equal(iss.altitudeKm, null);
+  assert.equal(iss.velocityKph, null);
+  assert.equal(iss.footprintKm, null);
+  assert.equal(iss.visibility, null);
+  assert.equal(iss.timestamp, null);
+});
+
+test('ISS trail rejects duplicate samples and splits at the antimeridian', () => {
+  const first = { latitude: 1, longitude: 179, timestamp: 100 };
+  const duplicate = appendUniqueSample([first], first);
+  assert.equal(duplicate.length, 1);
+  const trail = appendUniqueSample(duplicate, { latitude: 2, longitude: -179, timestamp: 110 });
+  assert.equal(trail.length, 2);
+  assert.equal(buildTrackSegments(trail).length, 0);
+  assert.ok(projectToMap(2, -179).x < projectToMap(1, 179).x);
 });
 
 test('normalizeLaunches extracts Launch Library 2 fields and upgrades http image links', () => {

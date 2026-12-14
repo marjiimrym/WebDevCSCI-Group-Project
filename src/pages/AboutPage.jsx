@@ -1,5 +1,7 @@
+// AI-assisted - see AI-USAGE.md #14.
 import { Link } from 'react-router-dom';
 import HeroBackdrop from '../components/ui/HeroBackdrop.jsx';
+import ScrollReveal from '../components/motion/ScrollReveal.jsx';
 
 export default function AboutPage() {
   return (
@@ -14,7 +16,7 @@ export default function AboutPage() {
         </section>
 
         {/* At a glance */}
-        <section className="section section--tight" aria-labelledby="glance-title">
+        <ScrollReveal as="section" className="section section--tight">
             <div className="container">
                 <h2 id="glance-title" className="facts-panel__title">Project at a glance</h2>
                 <dl className="facts">
@@ -24,10 +26,10 @@ export default function AboutPage() {
                     <div className="fact"><dt>Works with</dt><dd>Keyboard, screen readers, phones</dd></div>
                 </dl>
             </div>
-        </section>
+        </ScrollReveal>
 
         {/* 01 What is it */}
-        <section className="section section--tight" aria-labelledby="what-title">
+        <ScrollReveal as="section" className="section section--tight">
             <div className="container split">
                 <div className="split__head">
                     <p className="section-label"><span className="section-label__num">01</span>The product</p>
@@ -60,10 +62,10 @@ export default function AboutPage() {
                     </ul>
                 </div>
             </div>
-        </section>
+        </ScrollReveal>
 
         {/* 02 Why */}
-        <section className="section section--tight section--alt" aria-labelledby="why-title">
+        <ScrollReveal as="section" className="section section--tight section--alt">
             <div className="container split">
                 <div className="split__head">
                     <p className="section-label"><span className="section-label__num">02</span>The reason</p>
@@ -75,10 +77,10 @@ export default function AboutPage() {
                     <p className="text">Our team applied that brief to astronomy. Planets, moons, stars and galaxies form the collection; NASA's public API platform is the data source. The work is delivered in five graded milestones, so the product grows from a static prototype into a deployed application.</p>
                 </div>
             </div>
-        </section>
+        </ScrollReveal>
 
         {/* 03 Data sources */}
-        <section className="section section--tight" aria-labelledby="data-title">
+        <ScrollReveal as="section" className="section section--tight">
             <div className="container split">
                 <div className="split__head">
                     <p className="section-label"><span className="section-label__num">03</span>Data sources</p>
@@ -111,10 +113,10 @@ export default function AboutPage() {
                     <p className="nasa__note">The Missions page also uses three open, non-NASA sources: <a className="text-link" href="https://wheretheiss.at/" rel="external">Where the ISS at?</a> for the station's position, <a className="text-link" href="https://thespacedevs.com/llapi" rel="external">Launch Library 2</a> for upcoming launches and <a className="text-link" href="https://spaceflightnewsapi.net/" rel="external">Spaceflight News API</a> for news.</p>
                 </div>
             </div>
-        </section>
+        </ScrollReveal>
 
         {/* 04 Technology */}
-        <section className="section section--tight section--alt" aria-labelledby="tech-title">
+        <ScrollReveal as="section" className="section section--tight section--alt">
             <div className="container split">
                 <div className="split__head">
                     <p className="section-label"><span className="section-label__num">04</span>Technology</p>
@@ -145,10 +147,10 @@ export default function AboutPage() {
                     </div>
                 </div>
             </div>
-        </section>
+        </ScrollReveal>
 
         {/* 05 Team */}
-        <section className="section" aria-labelledby="team-title">
+        <ScrollReveal as="section" className="section">
             <div className="container">
                 <div className="section-head">
                     <div>
@@ -186,7 +188,7 @@ export default function AboutPage() {
                     </li>
                 </ul>
             </div>
-        </section>
+        </ScrollReveal>
     </main>
   );
 }

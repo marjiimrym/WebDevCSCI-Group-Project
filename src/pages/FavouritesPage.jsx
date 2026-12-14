@@ -2,9 +2,12 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import objects from '../../data/objects.json';
 import AuthModal from '../components/AuthModal.jsx'; 
+// AI-assisted - see AI-USAGE.md #14.
+import { AnimatePresence } from 'motion/react';
 import ObjectCard from '../components/ObjectCard.jsx';
 import HeroBackdrop from '../components/ui/HeroBackdrop.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+import AnimatedList from '../components/motion/AnimatedList.jsx';
 
 const suggestedIds = ['moon', 'mars', 'galaxy'];
 
@@ -56,27 +59,27 @@ export default function FavouritesPage({ favouriteIds, onToggleFavourite, syncEr
                 <p className="text">Tap the heart on any object to keep it here. These three are a good place to start.</p>
                 <Link className="btn btn--primary" to="/explore">Browse all 26 objects <span className="arrow" aria-hidden="true">→</span></Link>
               </div>
-              <ul className="card-grid" role="list">
+              <AnimatedList className="card-grid" role="list" limit={3}>
                 {suggestions.map((object) => (
                   <li key={object.id}>
                     <ObjectCard object={object} isFavourite={false} onToggleFavourite={() => onToggleFavourite(object.id)} />
                   </li>
                 ))}
-              </ul>
+              </AnimatedList>
             </>
           ) : (
-            <ul className="card-grid" role="list">
+            <AnimatedList className="card-grid" role="list" limit={4}>
               {favouriteObjects.map((object) => (
                 <li key={object.id}>
                   <ObjectCard object={object} isFavourite onToggleFavourite={() => onToggleFavourite(object.id)} />
                 </li>
               ))}
-            </ul>
+            </AnimatedList>
           )}
         </div>
       </section>
       {/* this is added so that the modal renders when opened*/}
-      {authMode && <AuthModal initialMode={authMode} onClose={() => setAuthMode(null)} />}
+      <AnimatePresence>{authMode && <AuthModal key="favourites-auth" initialMode={authMode} onClose={() => setAuthMode(null)} />}</AnimatePresence>
     </main>
   );
 }
