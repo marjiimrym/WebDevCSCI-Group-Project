@@ -9,6 +9,8 @@ Cosmic Explorer
 Cosmic Explorer is a React single-page application for exploring astronomy and space discovery data. All pages render from JSX using React Router.
 
 **Live site:** [https://web-dev-csci-group-project.vercel.app](https://web-dev-csci-group-project.vercel.app)
+
+
 **Link to M4 VIDEO** [https://drive.google.com/drive/folders/1hA2cgT81yVqLo5lobDhnCMjU8R04tixA?usp=sharing](url) (file size too large for github)
 
 
