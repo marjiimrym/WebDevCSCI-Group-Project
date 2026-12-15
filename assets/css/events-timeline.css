@@ -1,0 +1,27 @@
+.type-eclipse { --event-color: #ff8a65; }
+.type-meteor { --event-color: #4dd0e1; }
+.type-planet { --event-color: #ffd54f; }
+.type-moon { --event-color: #b39ddb; }
+.type-season { --event-color: #81c784; }
+
+.timeline-month + .timeline-month { margin-top: 1rem; }
+.timeline-month__title { margin: 1.5rem 0 1rem; font-size: clamp(1.5rem, 4vw, 2.25rem); }
+
+.timeline { margin: 0; padding: 0; list-style: none; }
+.timeline__item { position: relative; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: 0.75rem; align-content: start; padding-bottom: 1.5rem; }
+.timeline__item::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0.75rem; width: 2px; transform: translateX(-50%); background: currentColor; opacity: 0.2; }
+.timeline__item:last-child::before { bottom: auto; height: 0.75rem; }
+
+.timeline__marker { grid-column: 1; grid-row: 1; justify-self: center; position: relative; width: 0.875rem; height: 0.875rem; margin-top: 0.25rem; border-radius: 50%; background: var(--event-color); box-shadow: 0 0 0 4px color-mix(in srgb, var(--event-color) 25%, transparent); }
+.timeline__date { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; margin: 0 0 0.6rem; }
+.timeline__day { font-size: 1.125rem; font-weight: 700; }
+.timeline__note { font-size: 0.8125rem; opacity: 0.7; }
+.timeline__card { grid-column: 2; grid-row: 2; }
+
+@media (min-width: 48rem) {
+  .timeline__item { grid-template-columns: 8rem 1.5rem minmax(0, 46rem); }
+  .timeline__item::before { left: 9.5rem; }
+  .timeline__date { grid-column: 1; grid-row: 1; flex-direction: column; align-items: flex-end; align-self: start; text-align: right; }
+  .timeline__marker { grid-column: 2; }
+  .timeline__card { grid-column: 3; grid-row: 1; }
+}
