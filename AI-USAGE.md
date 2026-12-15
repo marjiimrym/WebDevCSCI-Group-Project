@@ -482,3 +482,11 @@
   </details>
 
 - **What it produced & what I changed:** The ten flat links became three dropdowns (Explore, My Space, Discover) plus Missions and About, in a floating bar. Routes, the login dialog and the Firebase calls are unchanged. The groups live in `src/data/navigation.js`; the same markup is a dropdown on wide screens and an expandable section in the menu at 960px and below (it was 1360px). Dropdowns close on an outside click, Escape, or when focus leaves. The signed-in email moved from the bar into My Space, so it now also shows on phones. Heroes run up behind the floating bar, and the home hero grows with its text instead of clipping it on small phones. It also fixed focus returning to the page after the login dialog closes, which had stopped working when the dialog got an exit animation (#14). No packages were added. Checks: lint 0 errors, unit 44/44, browser 92/92 (9 new).
+
+### #17 - Events Page redesign: calendar to timeline
+- **Date:** 2026-12-14
+- **Member:** Nithin Ponnukumar
+- **Tool / model:** Claude (Claude Code)
+- **Files:** `src/pages/EventsPage.jsx`
+- **Prompt:** Remove any unnecessary lines and shorten any codes that can be done so without changing the design.
+- **What it produced & what I changed:** The `EventsPage.jsx` file that was written for the old `events-calendar.css` file was rewritten to a timeline gui for the new `events-timeline.css` file. Claude assisted with removing any previous lines that were made for the calendar formatted gui that were no longer needed. It also shortned any functions that were unnecessarily long and could be written shorter and more efficient without changing the gui.    
