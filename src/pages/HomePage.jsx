@@ -11,7 +11,6 @@ import AsteroidRadar from '../components/home/AsteroidRadar.jsx';
 import objects from '../../data/objects.json';
 import events from '../../data/events.json';
 import '../../assets/css/home.css';
-import '../../assets/css/events-calendar.css';
 
 const longDate = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric' });
 

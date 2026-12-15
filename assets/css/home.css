@@ -456,6 +456,12 @@
     padding: 0;
     list-style: none;
 }
+/* Event-type colours, kept here so the home page doesn't depend on the events page's stylesheet. */
+.upcoming__item.type-eclipse { --event-color: #ff8a65; }
+.upcoming__item.type-meteor { --event-color: #4dd0e1; }
+.upcoming__item.type-planet { --event-color: #ffd54f; }
+.upcoming__item.type-moon { --event-color: #b39ddb; }
+.upcoming__item.type-season { --event-color: #81c784; }
 .upcoming__item {
     padding: 1.4rem;
     border: 1px solid var(--border);
