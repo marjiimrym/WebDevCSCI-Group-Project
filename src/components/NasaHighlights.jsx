@@ -90,7 +90,7 @@ export default function NasaHighlights() {
       <div className="container">
         <div className="section-head">
           <div>
-            <p className="section-label"><span className="section-label__num">05</span>Today from NASA</p>
+            <p className="section-label">Today from NASA</p>
             <h2 id="daily-title" className="section-title">Astronomy Picture of the Day</h2>
           </div>
           <div className="section-head__aside">
