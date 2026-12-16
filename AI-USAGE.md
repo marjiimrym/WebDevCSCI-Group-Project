@@ -489,4 +489,20 @@
 - **Tool / model:** Claude (Claude Code)
 - **Files:** `src/pages/EventsPage.jsx`
 - **Prompt:** Remove any unnecessary lines and shorten any codes that can be done so without changing the design.
-- **What it produced & what I changed:** The `EventsPage.jsx` file that was written for the old `events-calendar.css` file was rewritten to a timeline gui for the new `events-timeline.css` file. Claude assisted with removing any previous lines that were made for the calendar formatted gui that were no longer needed. It also shortned any functions that were unnecessarily long and could be written shorter and more efficient without changing the gui.    
+- **What it produced & what I changed:** The `EventsPage.jsx` file that was written for the old `events-calendar.css` file was rewritten to a timeline gui for the new `events-timeline.css` file. Claude assisted with removing any previous lines that were made for the calendar formatted gui that were no longer needed. It also shortned any functions that were unnecessarily long and could be written shorter and more efficient without changing the gui.
+
+### #18 - Events Page redesign: Added an API for the events page
+- **Date:** 2026-12-15
+- **Member:** Nithin Ponnukumar
+- **Tool / model:** Claude
+- **Files:** `src/hooks/useEvents.js`, `src/pages/EventsPage.jsx`
+- **Prompt:** Find a website with an API that shows the celestial events coming 2027 similar to the current events page and implement the API.
+- **What it produced & what I changed:** I switched back to the old calendar gui format as the api had too many events for a timeline format. Claude created the `useEvents.js` file using `https://spacecatalog.org/api/v1/events?from=2027-01-01&to=2027-12-31` and made adjustments to `EventsPage.jsx` file to implement `useEvents.js`.
+
+### #19 - Calendar Page redesigned
+- **Date:** 2026-12-15
+- **Member:** Nithin Ponnukumar
+- **Tool / model:** Claude
+- **Files:** `assets/css/events-calendar.css`
+- **Prompt:** Make the notes box look cleaner
+- **What it produced & what I changed:** Edited the notes box in `events-calendar.css` to look more modernized and well fitting.
