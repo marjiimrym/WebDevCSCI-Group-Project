@@ -47,6 +47,9 @@ button.calendar__day:focus-visible { outline: 2px solid currentColor; outline-of
 }
 .container.events-layout, .container.toolbar-wrap { width: min(100% - 2rem, 90rem); max-width: none; }
 .events-layout { display: grid; gap: 1.75rem; align-items: start; }
+.container.events-layout, .container.toolbar-wrap { width: min(100% - 2rem, 90rem); max-width: none; }
+.events-layout { display: grid; gap: 1.75rem; align-items: start; }
+.events-layout > * { min-width: 0; }
 .calendar-panel, .notes { padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 1.5rem; background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)); }
 .notes { background: radial-gradient(circle at 100% 0, rgba(255, 150, 80, 0.14), transparent 55%), linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)); }
 .calendar__head { margin-bottom: 0.75rem; }
